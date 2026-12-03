@@ -6,6 +6,10 @@
 <title>BES3 Workshop – Read &amp; Configure Bosch Smart System</title>
 <meta name="description" content="Read Bosch Smart System (BES3) eBike diagnostics via USB, configure the bike light registers and service interval, check System IDs, and generate a PDF diagnostic report in your browser.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+// Phone landing: Android browsers go to the Hebrew read-only scan page unless ?full=1.
+(function(){try{if(/Android/i.test(navigator.userAgent)&&!/[?&]full=1/.test(location.search)){location.replace('scan.html');}}catch(e){}})();
+</script>
 <link rel="stylesheet" href="web/workshop/workshop.css">
 <script>
   (function () {
