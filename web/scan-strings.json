@@ -1,0 +1,1240 @@
+{
+ "_comment": "Single source of truth for the scan page languages and UI strings (same pattern as ginot-hair-plans src/ginot/i18n/strings.json). To add a language: add it under languages and a translation for every key under strings (tools/check-scan-he.mjs enforces completeness). Nothing else lists languages. Hebrew is the default and the fallback. Strings may use [[b]]..[[/b]] for bold and {name}/{p}/{v} placeholders.",
+ "default": "he",
+ "languages": {
+  "he": {
+   "name": "עברית",
+   "label": "HE",
+   "lang": "he",
+   "dir": "rtl",
+   "locale": "he-IL",
+   "draft": false
+  },
+  "en": {
+   "name": "English",
+   "label": "EN",
+   "lang": "en",
+   "dir": "ltr",
+   "locale": "en-GB",
+   "draft": true
+  },
+  "ar": {
+   "name": "العربية",
+   "label": "AR",
+   "lang": "ar",
+   "dir": "rtl",
+   "locale": "ar",
+   "draft": true
+  },
+  "ru": {
+   "name": "Русский",
+   "label": "RU",
+   "lang": "ru",
+   "dir": "ltr",
+   "locale": "ru-RU",
+   "draft": true
+  },
+  "am": {
+   "name": "አማርኛ",
+   "label": "AM",
+   "lang": "am",
+   "dir": "ltr",
+   "locale": "am-ET",
+   "draft": true
+  },
+  "fr": {
+   "name": "Français",
+   "label": "FR",
+   "lang": "fr",
+   "dir": "ltr",
+   "locale": "fr-FR",
+   "draft": true
+  }
+ },
+ "strings": {
+  "title": {
+   "he": "סריקת בוש Smart System (קריאה בלבד)",
+   "en": "Bosch Smart System scan (read-only)",
+   "ar": "فحص Bosch Smart System (للقراءة فقط)",
+   "ru": "Сканирование Bosch Smart System (только чтение)",
+   "am": "የBosch Smart System ቅኝት (ለንባብ ብቻ)",
+   "fr": "Scan Bosch Smart System (lecture seule)"
+  },
+  "skip": {
+   "he": "דלג לתוכן",
+   "en": "Skip to content",
+   "ar": "انتقل إلى المحتوى",
+   "ru": "Перейти к содержимому",
+   "am": "ወደ ይዘቱ ዝለል",
+   "fr": "Aller au contenu"
+  },
+  "h1": {
+   "he": "סריקת מערכת בוש Smart System",
+   "en": "Bosch Smart System scan",
+   "ar": "فحص نظام Bosch Smart System",
+   "ru": "Сканирование системы Bosch Smart System",
+   "am": "የBosch Smart System ቅኝት",
+   "fr": "Scan du système Bosch Smart System"
+  },
+  "sub": {
+   "he": "קריאה בלבד. הדף הזה לא כותב דבר לאופניים.",
+   "en": "Read-only. This page does not write anything to the bike.",
+   "ar": "للقراءة فقط. هذه الصفحة لا تكتب أي شيء على الدراجة.",
+   "ru": "Только чтение. Эта страница ничего не записывает в велосипед.",
+   "am": "ለንባብ ብቻ። ይህ ገጽ በብስክሌቱ ላይ ምንም አይጽፍም።",
+   "fr": "Lecture seule. Cette page n'écrit rien sur le vélo."
+  },
+  "connectH": {
+   "he": "חיבור וסריקה",
+   "en": "Connect and scan",
+   "ar": "الاتصال والفحص",
+   "ru": "Подключение и сканирование",
+   "am": "ማገናኘት እና መቃኘት",
+   "fr": "Connexion et scan"
+  },
+  "stepsSum": {
+   "he": "הוראות חיבור",
+   "en": "Connection steps",
+   "ar": "خطوات الاتصال",
+   "ru": "Как подключиться",
+   "am": "የማገናኘት ደረጃዎች",
+   "fr": "Étapes de connexion"
+  },
+  "connect": {
+   "he": "התחבר וסרוק",
+   "en": "Connect and scan",
+   "ar": "اتصل وافحص",
+   "ru": "Подключиться и сканировать",
+   "am": "ያገናኙና ይቃኙ",
+   "fr": "Se connecter et scanner"
+  },
+  "connecting": {
+   "he": "מתחבר...",
+   "en": "Connecting...",
+   "ar": "جارٍ الاتصال...",
+   "ru": "Подключение...",
+   "am": "በማገናኘት ላይ...",
+   "fr": "Connexion..."
+  },
+  "demo": {
+   "he": "הדגמה (בלי אופניים)",
+   "en": "Demo (no bike)",
+   "ar": "عرض تجريبي (بدون دراجة)",
+   "ru": "Демо (без велосипеда)",
+   "am": "ማሳያ (ያለ ብስክሌት)",
+   "fr": "Démo (sans vélo)"
+  },
+  "progAria": {
+   "he": "התקדמות הסריקה",
+   "en": "Scan progress",
+   "ar": "تقدم الفحص",
+   "ru": "Ход сканирования",
+   "am": "የቅኝት ሂደት",
+   "fr": "Progression du scan"
+  },
+  "resultsAria": {
+   "he": "תוצאות הסריקה",
+   "en": "Scan results",
+   "ar": "نتائج الفحص",
+   "ru": "Результаты сканирования",
+   "am": "የቅኝት ውጤቶች",
+   "fr": "Résultats du scan"
+  },
+  "reading": {
+   "he": "קורא נתונים... {p}%",
+   "en": "Reading data... {p}%",
+   "ar": "جارٍ قراءة البيانات... {p}%",
+   "ru": "Чтение данных... {p}%",
+   "am": "ዳታ በማንበብ ላይ... {p}%",
+   "fr": "Lecture des données... {p} %"
+  },
+  "foot1": {
+   "he": "הדף עובד כולו בדפדפן. שום נתון לא נשלח לשרת.",
+   "en": "This page runs entirely in the browser. No data is sent to a server.",
+   "ar": "تعمل هذه الصفحة بالكامل داخل المتصفح. لا تُرسل أي بيانات إلى خادم.",
+   "ru": "Страница работает полностью в браузере. Данные на сервер не отправляются.",
+   "am": "ይህ ገጽ ሙሉ በሙሉ በአሳሹ ውስጥ ይሰራል። ምንም ዳታ ወደ አገልጋይ አይላክም።",
+   "fr": "Cette page fonctionne entièrement dans le navigateur. Aucune donnée n'est envoyée à un serveur."
+  },
+  "foot2": {
+   "he": "מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.",
+   "en": "Based on unofficial community code (bes3-workshop, reihlinstinct). Not affiliated with Bosch.",
+   "ar": "مبنية على شيفرة مجتمعية غير رسمية (bes3-workshop, reihlinstinct). لا علاقة لها بـ Bosch.",
+   "ru": "Основано на неофициальном коде сообщества (bes3-workshop, reihlinstinct). Не связано с Bosch.",
+   "am": "ይፋዊ ባልሆነ የማህበረሰብ ኮድ ላይ የተመሠረተ (bes3-workshop, reihlinstinct)። ከBosch ጋር ግንኙነት የለውም።",
+   "fr": "Basé sur du code communautaire non officiel (bes3-workshop, reihlinstinct). Sans lien avec Bosch."
+  },
+  "advSummary": {
+   "he": "אפשרויות מתקדמות",
+   "en": "Advanced options",
+   "ar": "خيارات متقدمة",
+   "ru": "Дополнительные параметры",
+   "am": "የላቁ አማራጮች",
+   "fr": "Options avancées"
+  },
+  "advLabel": {
+   "he": "כדי להמשיך הקלד במדויק: [[b]]אני מקבל את התנאים[[/b]]",
+   "en": "To continue, type exactly: [[b]]I accept the terms[[/b]]",
+   "ar": "للمتابعة اكتب بالضبط: [[b]]I accept the terms[[/b]]",
+   "ru": "Чтобы продолжить, введите точно: [[b]]I accept the terms[[/b]]",
+   "am": "ለመቀጠል በትክክል ይጻፉ፦ [[b]]I accept the terms[[/b]]",
+   "fr": "Pour continuer, tapez exactement : [[b]]I accept the terms[[/b]]"
+  },
+  "advStatus": {
+   "he": "הכפתור מושבת עד להקלדת הנוסח המדויק.",
+   "en": "The button stays disabled until the exact text is typed.",
+   "ar": "يبقى الزر معطلًا حتى تُكتب العبارة الدقيقة.",
+   "ru": "Кнопка отключена, пока не введён точный текст.",
+   "am": "ትክክለኛው ጽሑፍ እስኪጻፍ ድረስ ቁልፉ ተሰናክሎ ይቆያል።",
+   "fr": "Le bouton reste désactivé tant que le texte exact n'est pas saisi."
+  },
+  "advStatusOn": {
+   "he": "הנוסח תקין. אפשר להמשיך.",
+   "en": "Text accepted. You can continue.",
+   "ar": "تم قبول النص. يمكنك المتابعة.",
+   "ru": "Текст принят. Можно продолжить.",
+   "am": "ጽሑፉ ተቀባይነት አግኝቷል። መቀጠል ይችላሉ።",
+   "fr": "Texte accepté. Vous pouvez continuer."
+  },
+  "advGo": {
+   "he": "המשך למצב מתקדם",
+   "en": "Continue to advanced mode",
+   "ar": "المتابعة إلى الوضع المتقدم",
+   "ru": "Перейти в расширенный режим",
+   "am": "ወደ ላቀው ሁነታ ቀጥል",
+   "fr": "Continuer vers le mode avancé"
+  },
+  "envTitle": {
+   "he": "הדפדפן הזה לא יכול לסרוק",
+   "en": "This browser cannot scan",
+   "ar": "لا يستطيع هذا المتصفح الفحص",
+   "ru": "Этот браузер не может сканировать",
+   "am": "ይህ አሳሽ መቃኘት አይችልም",
+   "fr": "Ce navigateur ne peut pas scanner"
+  },
+  "envIos": {
+   "he": "אייפון ואייפד לא תומכים בגישת USB מהדפדפן. השתמש בטלפון אנדרואיד עם Chrome, או במחשב עם Chrome או Edge.",
+   "en": "iPhone and iPad do not support USB access from the browser. Use an Android phone with Chrome, or a computer with Chrome or Edge.",
+   "ar": "لا يدعم iPhone وiPad الوصول إلى USB من المتصفح. استخدم هاتف أندرويد مع Chrome، أو حاسوبًا مع Chrome أو Edge.",
+   "ru": "iPhone и iPad не поддерживают доступ к USB из браузера. Используйте телефон Android с Chrome или компьютер с Chrome или Edge.",
+   "am": "iPhone እና iPad ከአሳሽ የUSB መዳረሻን አይደግፉም። የአንድሮይድ ስልክ ከChrome ጋር ወይም ኮምፒውተር ከChrome ወይም Edge ጋር ይጠቀሙ።",
+   "fr": "L'iPhone et l'iPad ne permettent pas l'accès USB depuis le navigateur. Utilisez un téléphone Android avec Chrome, ou un ordinateur avec Chrome ou Edge."
+  },
+  "envFirefox": {
+   "he": "Firefox לא תומך ב־WebUSB. פתח את הדף ב־Chrome (אנדרואיד או מחשב).",
+   "en": "Firefox does not support WebUSB. Open the page in Chrome (Android or computer).",
+   "ar": "لا يدعم Firefox تقنية WebUSB. افتح الصفحة في Chrome (أندرويد أو حاسوب).",
+   "ru": "Firefox не поддерживает WebUSB. Откройте страницу в Chrome (Android или компьютер).",
+   "am": "Firefox WebUSBን አይደግፍም። ገጹን በChrome (አንድሮይድ ወይም ኮምፒውተር) ይክፈቱ።",
+   "fr": "Firefox ne prend pas en charge WebUSB. Ouvrez la page dans Chrome (Android ou ordinateur)."
+  },
+  "envInsecure": {
+   "he": "הדף לא נטען בחיבור מאובטח (https). WebUSB עובד רק ב־https או ב־localhost. פתח את הכתובת המלאה שמתחילה ב־https://.",
+   "en": "The page was not loaded over a secure connection (https). WebUSB only works on https or localhost. Open the full address that starts with https://.",
+   "ar": "لم تُحمَّل الصفحة عبر اتصال آمن (https). تعمل WebUSB على https أو localhost فقط. افتح العنوان الكامل الذي يبدأ بـ https://.",
+   "ru": "Страница загружена не по защищённому соединению (https). WebUSB работает только на https или localhost. Откройте полный адрес, начинающийся с https://.",
+   "am": "ገጹ በአስተማማኝ ግንኙነት (https) አልተጫነም። WebUSB በhttps ወይም localhost ላይ ብቻ ይሰራል። በhttps:// የሚጀምረውን ሙሉ አድራሻ ይክፈቱ።",
+   "fr": "La page n'a pas été chargée via une connexion sécurisée (https). WebUSB ne fonctionne que sur https ou localhost. Ouvrez l'adresse complète qui commence par https://."
+  },
+  "envNoUsb": {
+   "he": "הדפדפן הזה לא חושף את WebUSB. השתמש ב־Chrome (לא דפדפן פנימי של אפליקציה כמו וואטסאפ, טלגרם או פייסבוק). אם אתה ב־Chrome, עדכן אותו בחנות Google Play.",
+   "en": "This browser does not expose WebUSB. Use Chrome (not an in-app browser such as WhatsApp, Telegram or Facebook). If you are in Chrome, update it in Google Play.",
+   "ar": "لا يتيح هذا المتصفح WebUSB. استخدم Chrome (وليس متصفحًا داخل تطبيق مثل واتساب أو تيليغرام أو فيسبوك). إذا كنت في Chrome فحدّثه من Google Play.",
+   "ru": "Этот браузер не поддерживает WebUSB. Используйте Chrome (не встроенный браузер приложения вроде WhatsApp, Telegram или Facebook). Если вы в Chrome, обновите его в Google Play.",
+   "am": "ይህ አሳሽ WebUSBን አያቀርብም። Chrome ይጠቀሙ (እንደ WhatsApp፣ Telegram ወይም Facebook ያለ በመተግበሪያ ውስጥ ያለ አሳሽ አይደለም)። በChrome ከሆኑ በGoogle Play ያዘምኑት።",
+   "fr": "Ce navigateur n'expose pas WebUSB. Utilisez Chrome (pas un navigateur intégré à une application comme WhatsApp, Telegram ou Facebook). Si vous êtes dans Chrome, mettez-le à jour dans Google Play."
+  },
+  "envOldChrome": {
+   "he": "גרסת Chrome ישנה ({v}). מומלץ לעדכן.",
+   "en": "Old Chrome version ({v}). Updating is recommended.",
+   "ar": "إصدار Chrome قديم ({v}). يُنصح بالتحديث.",
+   "ru": "Старая версия Chrome ({v}). Рекомендуем обновить.",
+   "am": "የቆየ የChrome ስሪት ({v})። ማዘመን ይመከራል።",
+   "fr": "Version de Chrome ancienne ({v}). Une mise à jour est recommandée."
+  },
+  "envUnknownOs": {
+   "he": "לא זוהתה מערכת הפעלה מוכרת. אם החיבור נכשל, נסה Chrome על אנדרואיד.",
+   "en": "No known operating system detected. If the connection fails, try Chrome on Android.",
+   "ar": "لم يُكتشف نظام تشغيل معروف. إذا فشل الاتصال فجرّب Chrome على أندرويد.",
+   "ru": "Известная операционная система не определена. Если подключение не удаётся, попробуйте Chrome на Android.",
+   "am": "የታወቀ ስርዓተ ክወና አልተገኘም። ግንኙነቱ ካልተሳካ በአንድሮይድ ላይ Chrome ይሞክሩ።",
+   "fr": "Aucun système d'exploitation connu détecté. Si la connexion échoue, essayez Chrome sur Android."
+  },
+  "errNoSel.title": {
+   "he": "לא נבחר מכשיר",
+   "en": "No device selected",
+   "ar": "لم يُختر جهاز",
+   "ru": "Устройство не выбрано",
+   "am": "መሣሪያ አልተመረጠም",
+   "fr": "Aucun appareil sélectionné"
+  },
+  "errNoSel.body": {
+   "he": "סגרת את חלון הבחירה או שהוא היה ריק.",
+   "en": "You closed the selection window, or it was empty.",
+   "ar": "أغلقت نافذة الاختيار أو كانت فارغة.",
+   "ru": "Вы закрыли окно выбора, или оно было пустым.",
+   "am": "የመምረጫ መስኮቱን ዘግተዋል ወይም ባዶ ነበር።",
+   "fr": "Vous avez fermé la fenêtre de sélection, ou elle était vide."
+  },
+  "errNoSel.steps": {
+   "he": "ודא שהאופניים דולקים והכבל מחובר לבקר ולטלפון לפני הלחיצה.\nודא שהכבל הוא כבל נתונים. כבל טעינה בלבד לא יופיע ברשימה.\nאם החלון ריק: נסה כבל אחר, או מתאם OTG אחר, ולחץ שוב.\nבחלון הבחירה יופיע מכשיר של Bosch. בחר אותו ולחץ \"התחבר\".",
+   "en": "Make sure the bike is on and the cable is connected to the remote and the phone before you tap.\nMake sure the cable is a data cable. A charge-only cable will not appear in the list.\nIf the window is empty: try another cable or another OTG adapter and tap again.\nA Bosch device should appear in the selection window. Select it and tap \"Connect\".",
+   "ar": "تأكد أن الدراجة تعمل وأن الكابل موصول بوحدة التحكم والهاتف قبل الضغط.\nتأكد أن الكابل كابل بيانات. كابل الشحن فقط لن يظهر في القائمة.\nإذا كانت النافذة فارغة: جرّب كابلًا آخر أو محوّل OTG آخر واضغط مجددًا.\nيجب أن يظهر جهاز Bosch في نافذة الاختيار. اخترْه واضغط «اتصال».",
+   "ru": "Убедитесь, что велосипед включён, а кабель подключён к пульту и телефону до нажатия.\nУбедитесь, что кабель для данных. Кабель только для зарядки в списке не появится.\nЕсли окно пустое: попробуйте другой кабель или другой переходник OTG и нажмите снова.\nВ окне выбора должно появиться устройство Bosch. Выберите его и нажмите «Подключить».",
+   "am": "ከመጫንዎ በፊት ብስክሌቱ መብራቱንና ገመዱ ከመቆጣጠሪያውና ከስልኩ ጋር መገናኘቱን ያረጋግጡ።\nገመዱ የዳታ ገመድ መሆኑን ያረጋግጡ። ለመሙላት ብቻ የሆነ ገመድ በዝርዝሩ ውስጥ አይታይም።\nመስኮቱ ባዶ ከሆነ፦ ሌላ ገመድ ወይም ሌላ የOTG አስማሚ ይሞክሩና እንደገና ይጫኑ።\nበመምረጫ መስኮቱ የBosch መሣሪያ ይታያል። ይምረጡትና «አገናኝ»ን ይጫኑ።",
+   "fr": "Vérifiez que le vélo est allumé et que le câble est branché à la télécommande et au téléphone avant d'appuyer.\nVérifiez que le câble est un câble de données. Un câble de charge seule n'apparaît pas dans la liste.\nSi la fenêtre est vide : essayez un autre câble ou un autre adaptateur OTG et appuyez de nouveau.\nUn appareil Bosch doit apparaître dans la fenêtre. Sélectionnez-le et appuyez sur « Se connecter »."
+  },
+  "errNotFound.title": {
+   "he": "לא נמצא מכשיר Bosch",
+   "en": "No Bosch device found",
+   "ar": "لم يُعثر على جهاز Bosch",
+   "ru": "Устройство Bosch не найдено",
+   "am": "የBosch መሣሪያ አልተገኘም",
+   "fr": "Aucun appareil Bosch trouvé"
+  },
+  "errNotFound.body": {
+   "he": "הדפדפן לא מצא התקן USB של Bosch.",
+   "en": "The browser did not find a Bosch USB device.",
+   "ar": "لم يجد المتصفح جهاز USB من Bosch.",
+   "ru": "Браузер не нашёл USB-устройство Bosch.",
+   "am": "አሳሹ የBosch USB መሣሪያ አላገኘም።",
+   "fr": "Le navigateur n'a pas trouvé d'appareil USB Bosch."
+  },
+  "errNotFound.steps": {
+   "he": "ודא שהאופניים דולקים (נורית על הבקר).\nחבר מחדש את הכבל. אם יש מתאם OTG, בדוק שהוא מחובר היטב.\nנסה כבל נתונים אחר.",
+   "en": "Make sure the bike is on (light on the remote).\nReconnect the cable. If you use an OTG adapter, check that it is firmly connected.\nTry another data cable.",
+   "ar": "تأكد أن الدراجة تعمل (مؤشر على وحدة التحكم).\nأعد توصيل الكابل. إذا كان هناك محوّل OTG فتأكد أنه موصول جيدًا.\nجرّب كابل بيانات آخر.",
+   "ru": "Убедитесь, что велосипед включён (индикатор на пульте).\nПодключите кабель заново. Если есть переходник OTG, проверьте, что он надёжно подключён.\nПопробуйте другой кабель для данных.",
+   "am": "ብስክሌቱ መብራቱን ያረጋግጡ (በመቆጣጠሪያው ላይ መብራት)።\nገመዱን እንደገና ያገናኙ። የOTG አስማሚ ካለ በደንብ መገናኘቱን ያረጋግጡ።\nሌላ የዳታ ገመድ ይሞክሩ።",
+   "fr": "Vérifiez que le vélo est allumé (voyant sur la télécommande).\nRebranchez le câble. Si vous utilisez un adaptateur OTG, vérifiez qu'il est bien enfoncé.\nEssayez un autre câble de données."
+  },
+  "errSecurity.title": {
+   "he": "הגישה למכשיר נחסמה",
+   "en": "Access to the device was blocked",
+   "ar": "تم حظر الوصول إلى الجهاز",
+   "ru": "Доступ к устройству заблокирован",
+   "am": "የመሣሪያው መዳረሻ ታግዷል",
+   "fr": "L'accès à l'appareil a été bloqué"
+  },
+  "errSecurity.body": {
+   "he": "אנדרואיד או הדפדפן חסמו את גישת ה־USB.",
+   "en": "Android or the browser blocked USB access.",
+   "ar": "حظر أندرويد أو المتصفح الوصول إلى USB.",
+   "ru": "Android или браузер заблокировали доступ к USB.",
+   "am": "አንድሮይድ ወይም አሳሹ የUSB መዳረሻን አግደዋል።",
+   "fr": "Android ou le navigateur a bloqué l'accès USB."
+  },
+  "errSecurity.steps": {
+   "he": "כשמופיעה הודעה \"לאפשר ל־Chrome לגשת להתקן USB?\" לחץ אישור.\nבדוק בהגדרות האתר ב־Chrome שהרשאת USB לא חסומה.\nנתק וחבר את הכבל ונסה שוב.",
+   "en": "When the message \"Allow Chrome to access the USB device?\" appears, tap OK.\nCheck in Chrome site settings that USB permission is not blocked.\nUnplug and reconnect the cable and try again.",
+   "ar": "عند ظهور رسالة «السماح لـ Chrome بالوصول إلى جهاز USB؟» اضغط موافق.\nتحقق في إعدادات الموقع في Chrome أن إذن USB غير محظور.\nافصل الكابل وأعد توصيله وجرّب مجددًا.",
+   "ru": "Когда появится сообщение «Разрешить Chrome доступ к USB-устройству?», нажмите OK.\nПроверьте в настройках сайта Chrome, что разрешение USB не заблокировано.\nОтключите и снова подключите кабель и попробуйте ещё раз.",
+   "am": "«Chrome የUSB መሣሪያውን እንዲደርስ ይፈቀድ?» የሚለው መልእክት ሲመጣ እሺን ይጫኑ።\nበChrome የጣቢያ ቅንብሮች ውስጥ የUSB ፈቃድ አለመታገዱን ያረጋግጡ።\nገመዱን ነቅለው እንደገና ያገናኙና እንደገና ይሞክሩ።",
+   "fr": "Quand le message « Autoriser Chrome à accéder à l'appareil USB ? » apparaît, appuyez sur OK.\nVérifiez dans les paramètres du site de Chrome que l'autorisation USB n'est pas bloquée.\nDébranchez et rebranchez le câble, puis réessayez."
+  },
+  "errBusy.title": {
+   "he": "לא הצלחתי לתפוס את חיבור ה־USB",
+   "en": "Could not claim the USB connection",
+   "ar": "تعذر الحصول على اتصال USB",
+   "ru": "Не удалось занять USB-соединение",
+   "am": "የUSB ግንኙነቱን መያዝ አልተቻለም",
+   "fr": "Impossible de prendre la connexion USB"
+  },
+  "errBusy.body": {
+   "he": "המכשיר נמצא, אבל הטלפון או אפליקציה אחרת משתמשים בו.",
+   "en": "The device was found, but the phone or another app is using it.",
+   "ar": "عُثر على الجهاز لكن الهاتف أو تطبيقًا آخر يستخدمه.",
+   "ru": "Устройство найдено, но телефон или другое приложение его использует.",
+   "am": "መሣሪያው ተገኝቷል፣ ግን ስልኩ ወይም ሌላ መተግበሪያ እየተጠቀመበት ነው።",
+   "fr": "L'appareil est trouvé, mais le téléphone ou une autre application l'utilise."
+  },
+  "errBusy.steps": {
+   "he": "סגור אפליקציות אחרות שעשויות לדבר עם האופניים (Bosch eBike Flow, כלי אבחון).\nנתק את הכבל, חכה כמה שניות, חבר שוב ולחץ \"התחבר\".\nאם זה חוזר, כבה והדלק את האופניים ונסה שוב.",
+   "en": "Close other apps that may talk to the bike (Bosch eBike Flow, diagnostic tools).\nUnplug the cable, wait a few seconds, reconnect and tap \"Connect\".\nIf it keeps happening, switch the bike off and on and try again.",
+   "ar": "أغلق التطبيقات الأخرى التي قد تتواصل مع الدراجة (Bosch eBike Flow وأدوات التشخيص).\nافصل الكابل وانتظر بضع ثوانٍ وأعد التوصيل واضغط «اتصال».\nإذا تكرر ذلك فأطفئ الدراجة وشغّلها وجرّب مجددًا.",
+   "ru": "Закройте другие приложения, которые могут общаться с велосипедом (Bosch eBike Flow, диагностические средства).\nОтключите кабель, подождите несколько секунд, подключите снова и нажмите «Подключить».\nЕсли повторяется, выключите и включите велосипед и попробуйте снова.",
+   "am": "ከብስክሌቱ ጋር ሊገናኙ የሚችሉ ሌሎች መተግበሪያዎችን ይዝጉ (Bosch eBike Flow፣ የምርመራ መሣሪያዎች)።\nገመዱን ነቅለው ጥቂት ሰከንዶች ይጠብቁ፣ እንደገና ያገናኙና «አገናኝ»ን ይጫኑ።\nይህ ከተደጋገመ ብስክሌቱን አጥፍተው ያብሩና እንደገና ይሞክሩ።",
+   "fr": "Fermez les autres applications qui peuvent parler au vélo (Bosch eBike Flow, outils de diagnostic).\nDébranchez le câble, attendez quelques secondes, rebranchez et appuyez sur « Se connecter ».\nSi cela se répète, éteignez et rallumez le vélo, puis réessayez."
+  },
+  "errState.title": {
+   "he": "מצב חיבור לא תקין",
+   "en": "Invalid connection state",
+   "ar": "حالة اتصال غير صالحة",
+   "ru": "Недопустимое состояние соединения",
+   "am": "ልክ ያልሆነ የግንኙነት ሁኔታ",
+   "fr": "État de connexion invalide"
+  },
+  "errState.body": {
+   "he": "החיבור הקודם עוד פתוח.",
+   "en": "The previous connection is still open.",
+   "ar": "الاتصال السابق ما زال مفتوحًا.",
+   "ru": "Предыдущее соединение ещё открыто.",
+   "am": "ቀዳሚው ግንኙነት አሁንም ክፍት ነው።",
+   "fr": "La connexion précédente est encore ouverte."
+  },
+  "errState.steps": {
+   "he": "רענן את הדף, נתק וחבר את הכבל ונסה שוב.",
+   "en": "Reload the page, unplug and reconnect the cable and try again.",
+   "ar": "أعد تحميل الصفحة، وافصل الكابل وأعد توصيله وجرّب مجددًا.",
+   "ru": "Обновите страницу, отключите и снова подключите кабель и попробуйте ещё раз.",
+   "am": "ገጹን ያድሱ፣ ገመዱን ነቅለው እንደገና ያገናኙና እንደገና ይሞክሩ።",
+   "fr": "Rechargez la page, débranchez et rebranchez le câble, puis réessayez."
+  },
+  "errAck.title": {
+   "he": "החיבור נפתח אבל האופניים לא מאשרים",
+   "en": "Connected, but the bike does not acknowledge",
+   "ar": "تم الاتصال لكن الدراجة لا تؤكد",
+   "ru": "Соединение открыто, но велосипед не подтверждает",
+   "am": "ተገናኝቷል፣ ግን ብስክሌቱ አያረጋግጥም",
+   "fr": "Connecté, mais le vélo n'accuse pas réception"
+  },
+  "errAck.body": {
+   "he": "הטלפון תפס את ה־USB, אבל הבקר לא ענה לפקודות. זה קורה כשהאופניים כבויים או כשהכבל/המתאם לא מעביר נתונים.",
+   "en": "The phone claimed the USB connection, but the remote did not answer commands. This happens when the bike is off or when the cable or adapter does not carry data.",
+   "ar": "استحوذ الهاتف على USB لكن وحدة التحكم لم ترد على الأوامر. يحدث هذا عندما تكون الدراجة مطفأة أو عندما لا ينقل الكابل أو المحوّل البيانات.",
+   "ru": "Телефон занял USB, но пульт не ответил на команды. Так бывает, когда велосипед выключен или кабель или переходник не передаёт данные.",
+   "am": "ስልኩ USBን ይዟል፣ ግን መቆጣጠሪያው ለትዕዛዞች መልስ አልሰጠም። ይህ የሚሆነው ብስክሌቱ ሲጠፋ ወይም ገመዱ ወይም አስማሚው ዳታ ሳያስተላልፍ ሲቀር ነው።",
+   "fr": "Le téléphone a pris la connexion USB, mais la télécommande n'a pas répondu aux commandes. Cela arrive quand le vélo est éteint ou que le câble ou l'adaptateur ne transmet pas de données."
+  },
+  "errAck.steps": {
+   "he": "ודא שהאופניים דולקים (לא רק מחוברים לכבל).\nנסה כבל נתונים אחר או מתאם OTG אחר.\nנתק את הכבל, חכה כמה שניות, חבר שוב ונסה.",
+   "en": "Make sure the bike is on (not just connected to the cable).\nTry another data cable or another OTG adapter.\nUnplug the cable, wait a few seconds, reconnect and try again.",
+   "ar": "تأكد أن الدراجة تعمل (وليست موصولة بالكابل فقط).\nجرّب كابل بيانات آخر أو محوّل OTG آخر.\nافصل الكابل وانتظر بضع ثوانٍ وأعد التوصيل وجرّب.",
+   "ru": "Убедитесь, что велосипед включён (а не только подключён кабелем).\nПопробуйте другой кабель для данных или другой переходник OTG.\nОтключите кабель, подождите несколько секунд, подключите снова и попробуйте.",
+   "am": "ብስክሌቱ መብራቱን ያረጋግጡ (ከገመዱ ጋር መገናኘቱ ብቻ አይበቃም)።\nሌላ የዳታ ገመድ ወይም ሌላ የOTG አስማሚ ይሞክሩ።\nገመዱን ነቅለው ጥቂት ሰከንዶች ይጠብቁ፣ እንደገና ያገናኙና ይሞክሩ።",
+   "fr": "Vérifiez que le vélo est allumé (pas seulement relié au câble).\nEssayez un autre câble de données ou un autre adaptateur OTG.\nDébranchez le câble, attendez quelques secondes, rebranchez et réessayez."
+  },
+  "errTimeout.title": {
+   "he": "האופניים לא ענו",
+   "en": "The bike did not answer",
+   "ar": "لم ترد الدراجة",
+   "ru": "Велосипед не ответил",
+   "am": "ብስክሌቱ መልስ አልሰጠም",
+   "fr": "Le vélo n'a pas répondu"
+  },
+  "errTimeout.body": {
+   "he": "החיבור נפתח אבל לא הגיעה תשובה.",
+   "en": "The connection opened but no reply came.",
+   "ar": "فُتح الاتصال لكن لم يصل رد.",
+   "ru": "Соединение открылось, но ответа нет.",
+   "am": "ግንኙነቱ ተከፍቷል ግን መልስ አልመጣም።",
+   "fr": "La connexion s'est ouverte mais aucune réponse n'est arrivée."
+  },
+  "errTimeout.steps": {
+   "he": "ודא שהאופניים דולקים ולא במצב שינה.\nחבר מחדש את הכבל ונסה שוב. אם זה נתקע באמצע, נתק וחבר והתחל מחדש.",
+   "en": "Make sure the bike is on and not asleep.\nReconnect the cable and try again. If it hangs midway, unplug, reconnect and start over.",
+   "ar": "تأكد أن الدراجة تعمل وليست في وضع السكون.\nأعد توصيل الكابل وجرّب مجددًا. إذا توقف في المنتصف فافصل وأعد التوصيل وابدأ من جديد.",
+   "ru": "Убедитесь, что велосипед включён и не в режиме сна.\nПодключите кабель заново и повторите. Если зависло посередине, отключите, подключите и начните сначала.",
+   "am": "ብስክሌቱ መብራቱንና በእንቅልፍ ሁነታ አለመሆኑን ያረጋግጡ።\nገመዱን እንደገና ያገናኙና ይሞክሩ። መሃል ላይ ከተቆመ ነቅለው ያገናኙና እንደገና ይጀምሩ።",
+   "fr": "Vérifiez que le vélo est allumé et pas en veille.\nRebranchez le câble et réessayez. Si cela se bloque en cours de route, débranchez, rebranchez et recommencez."
+  },
+  "errGeneric.title": {
+   "he": "החיבור נכשל",
+   "en": "Connection failed",
+   "ar": "فشل الاتصال",
+   "ru": "Не удалось подключиться",
+   "am": "ግንኙነቱ አልተሳካም",
+   "fr": "Échec de la connexion"
+  },
+  "errGeneric.body": {
+   "he": "לא זוהתה סיבה ספציפית.",
+   "en": "No specific cause was identified.",
+   "ar": "لم يُحدَّد سبب معيّن.",
+   "ru": "Конкретная причина не определена.",
+   "am": "የተለየ ምክንያት አልተገኘም።",
+   "fr": "Aucune cause précise n'a été identifiée."
+  },
+  "errGeneric.steps": {
+   "he": "הדלק את האופניים, חבר כבל נתונים ונסה שוב.\nרענן את הדף ונסה שוב.\nאם זה לא עוזר, העתק את פרטי השגיאה למטה ושלח אותם לתמיכה.",
+   "en": "Switch the bike on, connect a data cable and try again.\nReload the page and try again.\nIf that does not help, copy the error details below and send them to support.",
+   "ar": "شغّل الدراجة ووصّل كابل بيانات وجرّب مجددًا.\nأعد تحميل الصفحة وجرّب مجددًا.\nإذا لم يفِد ذلك فانسخ تفاصيل الخطأ أدناه وأرسلها إلى الدعم.",
+   "ru": "Включите велосипед, подключите кабель для данных и попробуйте снова.\nОбновите страницу и попробуйте снова.\nЕсли не помогает, скопируйте подробности ошибки ниже и отправьте в поддержку.",
+   "am": "ብስክሌቱን ያብሩ፣ የዳታ ገመድ ያገናኙና እንደገና ይሞክሩ።\nገጹን ያድሱና እንደገና ይሞክሩ።\nይህ ካልረዳ ከታች ያለውን የስህተት ዝርዝር ገልብጠው ለድጋፍ ይላኩ።",
+   "fr": "Allumez le vélo, branchez un câble de données et réessayez.\nRechargez la page et réessayez.\nSi cela ne suffit pas, copiez les détails de l'erreur ci-dessous et envoyez-les au support."
+  },
+  "techDetails": {
+   "he": "פרטים טכניים",
+   "en": "Technical details",
+   "ar": "تفاصيل تقنية",
+   "ru": "Технические подробности",
+   "am": "ቴክኒካዊ ዝርዝሮች",
+   "fr": "Détails techniques"
+  },
+  "connLost": {
+   "he": "timeout: החיבור לאופניים אבד באמצע הסריקה",
+   "en": "timeout: the connection to the bike was lost during the scan",
+   "ar": "timeout: فُقد الاتصال بالدراجة أثناء الفحص",
+   "ru": "timeout: соединение с велосипедом потеряно во время сканирования",
+   "am": "timeout: በቅኝቱ ወቅት ከብስክሌቱ ጋር ያለው ግንኙነት ጠፋ",
+   "fr": "timeout: la connexion au vélo a été perdue pendant le scan"
+  },
+  "comp.DriveUnit": {
+   "he": "יחידת הינע",
+   "en": "Drive unit",
+   "ar": "وحدة القيادة",
+   "ru": "Мотор",
+   "am": "የሞተር ክፍል",
+   "fr": "Moteur"
+  },
+  "comp.Battery": {
+   "he": "סוללה",
+   "en": "Battery",
+   "ar": "البطارية",
+   "ru": "Аккумулятор",
+   "am": "ባትሪ",
+   "fr": "Batterie"
+  },
+  "comp.Battery2": {
+   "he": "סוללה שנייה",
+   "en": "Second battery",
+   "ar": "البطارية الثانية",
+   "ru": "Второй аккумулятор",
+   "am": "ሁለተኛ ባትሪ",
+   "fr": "Seconde batterie"
+  },
+  "comp.RemoteControl": {
+   "he": "בקר/צג",
+   "en": "Remote/display",
+   "ar": "وحدة التحكم/الشاشة",
+   "ru": "Пульт/дисплей",
+   "am": "መቆጣጠሪያ/ማሳያ",
+   "fr": "Télécommande/écran"
+  },
+  "comp.HeadUnit": {
+   "he": "צג",
+   "en": "Display",
+   "ar": "الشاشة",
+   "ru": "Дисплей",
+   "am": "ማሳያ",
+   "fr": "Écran"
+  },
+  "comp.ConnectModule": {
+   "he": "ConnectModule",
+   "en": "ConnectModule",
+   "ar": "ConnectModule",
+   "ru": "ConnectModule",
+   "am": "ConnectModule",
+   "fr": "ConnectModule"
+  },
+  "comp.AntiLockBrakeSystem": {
+   "he": "ABS",
+   "en": "ABS",
+   "ar": "ABS",
+   "ru": "ABS",
+   "am": "ABS",
+   "fr": "ABS"
+  },
+  "comp.GearShift": {
+   "he": "החלפת הילוכים",
+   "en": "Gear shift",
+   "ar": "تبديل السرعات",
+   "ru": "Переключение передач",
+   "am": "የማርሽ መቀየሪያ",
+   "fr": "Changement de vitesses"
+  },
+  "issuesHead": {
+   "he": "קודי תקלה (פרטי התקלה באנגלית, מאתר העזרה של Bosch):",
+   "en": "Fault codes (details in English, from the Bosch help site):",
+   "ar": "رموز الأعطال (التفاصيل بالإنجليزية، من موقع مساعدة Bosch):",
+   "ru": "Коды неисправностей (подробности на английском, с сайта помощи Bosch):",
+   "am": "የስህተት ኮዶች (ዝርዝሮች በእንግሊዝኛ፣ ከBosch የእርዳታ ጣቢያ)፦",
+   "fr": "Codes de défaut (détails en anglais, depuis le site d'aide Bosch) :"
+  },
+  "noDesc": {
+   "he": "אין תיאור מובנה. פתח את הקישור.",
+   "en": "No structured description. Open the link.",
+   "ar": "لا يوجد وصف منظم. افتح الرابط.",
+   "ru": "Структурированного описания нет. Откройте ссылку.",
+   "am": "የተዋቀረ መግለጫ የለም። አገናኙን ይክፈቱ።",
+   "fr": "Pas de description structurée. Ouvrez le lien."
+  },
+  "occ": {
+   "he": "התרחשויות: ",
+   "en": "Occurrences: ",
+   "ar": "مرات الحدوث: ",
+   "ru": "Случаев: ",
+   "am": "የተከሰተበት ጊዜ ብዛት፦ ",
+   "fr": "Occurrences : "
+  },
+  "lastOcc": {
+   "he": " · אחרונה: ",
+   "en": " · last: ",
+   "ar": " · آخرها: ",
+   "ru": " · последний: ",
+   "am": " · የመጨረሻ፦ ",
+   "fr": " · dernière : "
+  },
+  "unknown": {
+   "he": "לא ידוע",
+   "en": "Unknown",
+   "ar": "غير معروف",
+   "ru": "Неизвестно",
+   "am": "አይታወቅም",
+   "fr": "Inconnu"
+  },
+  "yes": {
+   "he": "כן",
+   "en": "Yes",
+   "ar": "نعم",
+   "ru": "Да",
+   "am": "አዎ",
+   "fr": "Oui"
+  },
+  "no": {
+   "he": "לא",
+   "en": "No",
+   "ar": "لا",
+   "ru": "Нет",
+   "am": "አይደለም",
+   "fr": "Non"
+  },
+  "notRead": {
+   "he": "לא נקרא",
+   "en": "Not read",
+   "ar": "لم تُقرأ",
+   "ru": "Не прочитано",
+   "am": "አልተነበበም",
+   "fr": "Non lu"
+  },
+  "unclear": {
+   "he": "לא ברור",
+   "en": "Unclear",
+   "ar": "غير واضح",
+   "ru": "Неясно",
+   "am": "ግልጽ አይደለም",
+   "fr": "Peu clair"
+  },
+  "active": {
+   "he": "פעיל",
+   "en": "Active",
+   "ar": "مفعّل",
+   "ru": "Активно",
+   "am": "ንቁ",
+   "fr": "Actif"
+  },
+  "off": {
+   "he": "כבוי",
+   "en": "Off",
+   "ar": "مطفأ",
+   "ru": "Выключено",
+   "am": "ጠፍቷል",
+   "fr": "Éteint"
+  },
+  "on": {
+   "he": "דולק",
+   "en": "On",
+   "ar": "يعمل",
+   "ru": "Включено",
+   "am": "በርቷል",
+   "fr": "Allumé"
+  },
+  "none": {
+   "he": "אין",
+   "en": "None",
+   "ar": "لا يوجد",
+   "ru": "Нет",
+   "am": "የለም",
+   "fr": "Aucun"
+  },
+  "notScanned": {
+   "he": "לא נסרק",
+   "en": "Not scanned",
+   "ar": "لم يُفحص",
+   "ru": "Не сканировалось",
+   "am": "አልተቃኘም",
+   "fr": "Non scanné"
+  },
+  "demoBanner": {
+   "he": "נתוני הדגמה, לא אופניים אמיתיים",
+   "en": "Demo data, not a real bike",
+   "ar": "بيانات تجريبية، ليست دراجة حقيقية",
+   "ru": "Демонстрационные данные, не настоящий велосипед",
+   "am": "የማሳያ ዳታ፣ እውነተኛ ብስክሌት አይደለም",
+   "fr": "Données de démonstration, pas un vrai vélo"
+  },
+  "lightH": {
+   "he": "תאורה (היעד שלך)",
+   "en": "Lighting (your target)",
+   "ar": "الإضاءة (هدفك)",
+   "ru": "Освещение (ваша цель)",
+   "am": "መብራት (ዓላማዎ)",
+   "fr": "Éclairage (votre objectif)"
+  },
+  "lightUnkTitle": {
+   "he": "מצב התאורה לא ידוע",
+   "en": "Light status unknown",
+   "ar": "حالة الإضاءة غير معروفة",
+   "ru": "Состояние освещения неизвестно",
+   "am": "የመብራት ሁኔታ አይታወቅም",
+   "fr": "État de l'éclairage inconnu"
+  },
+  "lightUnkDesc": {
+   "he": "לא הצלחתי לקרוא את דגל התאורה מיחידת ההינע. נסה לסרוק שוב.",
+   "en": "Could not read the light flag from the drive unit. Try scanning again.",
+   "ar": "تعذرت قراءة علامة الإضاءة من وحدة القيادة. جرّب الفحص مجددًا.",
+   "ru": "Не удалось прочитать флаг освещения из мотора. Попробуйте сканировать снова.",
+   "am": "የመብራት ምልክቱን ከሞተር ክፍሉ ማንበብ አልተቻለም። እንደገና ለመቃኘት ይሞክሩ።",
+   "fr": "Impossible de lire l'indicateur d'éclairage du moteur. Essayez de scanner à nouveau."
+  },
+  "lightOkTitle": {
+   "he": "יציאת התאורה פתוחה",
+   "en": "Light output is enabled",
+   "ar": "مخرج الإضاءة مفتوح",
+   "ru": "Выход освещения включён",
+   "am": "የመብራት መውጫ ተከፍቷል",
+   "fr": "La sortie d'éclairage est activée"
+  },
+  "lightOkDesc": {
+   "he": "יחידת ההינע מוגדרת עם תאורה מותקנת. אין צורך לשלם או לכתוב כדי לפתוח אותה.",
+   "en": "The drive unit is configured with lights installed. No payment or write is needed to enable it.",
+   "ar": "وحدة القيادة مهيأة مع إضاءة مركّبة. لا حاجة للدفع أو الكتابة لفتحه.",
+   "ru": "Мотор настроен с установленным освещением. Платить или записывать ничего не нужно.",
+   "am": "የሞተር ክፍሉ መብራት ተጭኖ እንዲኖር ተዋቅሯል። ለመክፈት መክፈል ወይም መጻፍ አያስፈልግም።",
+   "fr": "Le moteur est configuré avec un éclairage installé. Aucun paiement ni écriture n'est nécessaire pour l'activer."
+  },
+  "lightBadTitle": {
+   "he": "יציאת התאורה סגורה",
+   "en": "Light output is disabled",
+   "ar": "مخرج الإضاءة مغلق",
+   "ru": "Выход освещения выключен",
+   "am": "የመብራት መውጫ ተዘግቷል",
+   "fr": "La sortie d'éclairage est désactivée"
+  },
+  "lightBadDesc": {
+   "he": "יחידת ההינע מדווחת שאין תאורה מותקנת (BIKE_LIGHT_AVAILABLE = כבוי). זה בדיוק מה שצריך לפתוח כדי שפנסים יידלקו.",
+   "en": "The drive unit reports no lights installed (BIKE_LIGHT_AVAILABLE = off). This is exactly what needs to be enabled for lights to work.",
+   "ar": "تفيد وحدة القيادة بعدم وجود إضاءة مركّبة (BIKE_LIGHT_AVAILABLE = مطفأ). هذا بالضبط ما يلزم فتحه لتعمل الأضواء.",
+   "ru": "Мотор сообщает, что освещение не установлено (BIKE_LIGHT_AVAILABLE = выкл.). Именно это нужно включить, чтобы фонари работали.",
+   "am": "የሞተር ክፍሉ መብራት አልተጫነም ሲል ሪፖርት ያደርጋል (BIKE_LIGHT_AVAILABLE = ጠፍቷል)። መብራቶች እንዲሰሩ መከፈት ያለበት ይህ ነው።",
+   "fr": "Le moteur indique qu'aucun éclairage n'est installé (BIKE_LIGHT_AVAILABLE = désactivé). C'est exactement ce qu'il faut activer pour que les lumières fonctionnent."
+  },
+  "flag1820": {
+   "he": "דגל \"תאורה מותקנת\" (0x1820)",
+   "en": "\"Lights installed\" flag (0x1820)",
+   "ar": "علامة «الإضاءة مركّبة» (0x1820)",
+   "ru": "Флаг «освещение установлено» (0x1820)",
+   "am": "«መብራት ተጭኗል» ምልክት (0x1820)",
+   "fr": "Indicateur « éclairage installé » (0x1820)"
+  },
+  "lightNow": {
+   "he": "תאורה דולקת כרגע",
+   "en": "Light on right now",
+   "ar": "الإضاءة تعمل الآن",
+   "ru": "Освещение сейчас включено",
+   "am": "መብራት አሁን በርቷል",
+   "fr": "Éclairage allumé en ce moment"
+  },
+  "lightMode": {
+   "he": "מצב תאורה (config)",
+   "en": "Light mode (config)",
+   "ar": "وضع الإضاءة (config)",
+   "ru": "Режим освещения (config)",
+   "am": "የመብራት ሁነታ (config)",
+   "fr": "Mode d'éclairage (config)"
+  },
+  "lightPower": {
+   "he": "הספק מוגדר לתאורה",
+   "en": "Configured light power",
+   "ar": "القدرة المضبوطة للإضاءة",
+   "ru": "Настроенная мощность освещения",
+   "am": "የተዋቀረ የመብራት ኃይል",
+   "fr": "Puissance d'éclairage configurée"
+  },
+  "lightNote": {
+   "he": "הערה: כפתור התאורה בבקר ואייקון המנורה לא מוכיחים שהיציאה פתוחה. הדגל למעלה הוא הבדיקה האמיתית. הדף הזה רק קורא, לא משנה כלום.",
+   "en": "Note: the light button on the remote and the lamp icon do not prove that the output is enabled. The flag above is the real check. This page only reads and changes nothing.",
+   "ar": "ملاحظة: زر الإضاءة في وحدة التحكم وأيقونة المصباح لا يثبتان أن المخرج مفتوح. العلامة أعلاه هي الفحص الحقيقي. هذه الصفحة تقرأ فقط ولا تغيّر شيئًا.",
+   "ru": "Примечание: кнопка света на пульте и значок лампы не доказывают, что выход включён. Флаг выше является настоящей проверкой. Эта страница только читает и ничего не меняет.",
+   "am": "ማሳሰቢያ፦ በመቆጣጠሪያው ላይ ያለው የመብራት ቁልፍና የመብራት አዶ መውጫው መከፈቱን አያረጋግጡም። ከላይ ያለው ምልክት እውነተኛው ፍተሻ ነው። ይህ ገጽ የሚያነብ ብቻ ነው፣ ምንም አይቀይርም።",
+   "fr": "Remarque : le bouton d'éclairage de la télécommande et l'icône de lampe ne prouvent pas que la sortie est activée. L'indicateur ci-dessus est le vrai test. Cette page lit seulement et ne change rien."
+  },
+  "duH": {
+   "he": "יחידת הינע",
+   "en": "Drive unit",
+   "ar": "وحدة القيادة",
+   "ru": "Мотор",
+   "am": "የሞተር ክፍል",
+   "fr": "Moteur"
+  },
+  "model": {
+   "he": "דגם",
+   "en": "Model",
+   "ar": "الطراز",
+   "ru": "Модель",
+   "am": "ሞዴል",
+   "fr": "Modèle"
+  },
+  "productCode": {
+   "he": "קוד מוצר",
+   "en": "Product code",
+   "ar": "رمز المنتج",
+   "ru": "Код продукта",
+   "am": "የምርት ኮድ",
+   "fr": "Code produit"
+  },
+  "serial": {
+   "he": "מספר סידורי",
+   "en": "Serial number",
+   "ar": "الرقم التسلسلي",
+   "ru": "Серийный номер",
+   "am": "መለያ ቁጥር",
+   "fr": "Numéro de série"
+  },
+  "sw": {
+   "he": "תוכנה",
+   "en": "Software",
+   "ar": "البرنامج",
+   "ru": "ПО",
+   "am": "ሶፍትዌር",
+   "fr": "Logiciel"
+  },
+  "hw": {
+   "he": "חומרה",
+   "en": "Hardware",
+   "ar": "العتاد",
+   "ru": "Оборудование",
+   "am": "ሃርድዌር",
+   "fr": "Matériel"
+  },
+  "speedClass": {
+   "he": "מחלקת מהירות",
+   "en": "Speed class",
+   "ar": "فئة السرعة",
+   "ru": "Класс скорости",
+   "am": "የፍጥነት ምድብ",
+   "fr": "Classe de vitesse"
+  },
+  "assistCut": {
+   "he": "מהירות ניתוק סיוע",
+   "en": "Assist cut-off speed",
+   "ar": "سرعة قطع المساعدة",
+   "ru": "Скорость отключения помощи",
+   "am": "የእርዳታ መቋረጫ ፍጥነት",
+   "fr": "Vitesse de coupure de l'assistance"
+  },
+  "legalMax": {
+   "he": "מהירות חוקית מקסימלית (לפי הגדרה)",
+   "en": "Maximum legal speed (as configured)",
+   "ar": "السرعة القانونية القصوى (حسب الضبط)",
+   "ru": "Максимальная законная скорость (по настройке)",
+   "am": "ከፍተኛው ሕጋዊ ፍጥነት (እንደተዋቀረው)",
+   "fr": "Vitesse légale maximale (selon la configuration)"
+  },
+  "odo": {
+   "he": "מרחק כולל",
+   "en": "Total distance",
+   "ar": "المسافة الإجمالية",
+   "ru": "Общий пробег",
+   "am": "ጠቅላላ ርቀት",
+   "fr": "Distance totale"
+  },
+  "kmh": {
+   "he": "קמ\"ש",
+   "en": "km/h",
+   "ar": "كم/س",
+   "ru": "км/ч",
+   "am": "ኪ.ሜ/ሰ",
+   "fr": "km/h"
+  },
+  "km": {
+   "he": "ק\"מ",
+   "en": "km",
+   "ar": "كم",
+   "ru": "км",
+   "am": "ኪ.ሜ",
+   "fr": "km"
+  },
+  "rcH": {
+   "he": "בקר",
+   "en": "Remote",
+   "ar": "وحدة التحكم",
+   "ru": "Пульт",
+   "am": "መቆጣጠሪያ",
+   "fr": "Télécommande"
+  },
+  "batH": {
+   "he": "סוללה",
+   "en": "Battery",
+   "ar": "البطارية",
+   "ru": "Аккумулятор",
+   "am": "ባትሪ",
+   "fr": "Batterie"
+  },
+  "soc": {
+   "he": "רמת טעינה",
+   "en": "Charge level",
+   "ar": "مستوى الشحن",
+   "ru": "Уровень заряда",
+   "am": "የኃይል መጠን",
+   "fr": "Niveau de charge"
+  },
+  "soh": {
+   "he": "בריאות הסוללה",
+   "en": "Battery health",
+   "ar": "صحة البطارية",
+   "ru": "Состояние аккумулятора",
+   "am": "የባትሪ ጤና",
+   "fr": "État de santé de la batterie"
+  },
+  "cycles": {
+   "he": "מחזורי טעינה",
+   "en": "Charge cycles",
+   "ar": "دورات الشحن",
+   "ru": "Циклы зарядки",
+   "am": "የኃይል መሙላት ዑደቶች",
+   "fr": "Cycles de charge"
+  },
+  "remE": {
+   "he": "אנרגיה נותרת",
+   "en": "Remaining energy",
+   "ar": "الطاقة المتبقية",
+   "ru": "Оставшаяся энергия",
+   "am": "የቀረ ኃይል",
+   "fr": "Énergie restante"
+  },
+  "cap": {
+   "he": "קיבולת",
+   "en": "Capacity",
+   "ar": "السعة",
+   "ru": "Ёмкость",
+   "am": "አቅም",
+   "fr": "Capacité"
+  },
+  "temp": {
+   "he": "טמפרטורה",
+   "en": "Temperature",
+   "ar": "درجة الحرارة",
+   "ru": "Температура",
+   "am": "ሙቀት",
+   "fr": "Température"
+  },
+  "bat2": {
+   "he": "מזוהה גם סוללה שנייה.",
+   "en": "A second battery was also detected.",
+   "ar": "تم اكتشاف بطارية ثانية أيضًا.",
+   "ru": "Также обнаружен второй аккумулятор.",
+   "am": "ሁለተኛ ባትሪም ተገኝቷል።",
+   "fr": "Une seconde batterie a aussi été détectée."
+  },
+  "portsH": {
+   "he": "יציאות אביזרים (לטעינת טלפון)",
+   "en": "Accessory ports (phone charging)",
+   "ar": "منافذ الملحقات (لشحن الهاتف)",
+   "ru": "Порты аксессуаров (зарядка телефона)",
+   "am": "የተጨማሪ መሣሪያ መውጫዎች (ስልክ ለመሙላት)",
+   "fr": "Ports accessoires (charge du téléphone)"
+  },
+  "portsNote": {
+   "he": "ניסיוני: פענוח הערך הזה לא אומת באופן עצמאי. יציאות אלה נפרדות מיציאת התאורה.",
+   "en": "Experimental: decoding of this value has not been independently verified. These ports are separate from the light output.",
+   "ar": "تجريبي: لم يُتحقق من فك تشفير هذه القيمة بشكل مستقل. هذه المنافذ منفصلة عن مخرج الإضاءة.",
+   "ru": "Экспериментально: расшифровка этого значения независимо не проверена. Эти порты отдельны от выхода освещения.",
+   "am": "ሙከራዊ፦ የዚህ እሴት ትርጓሜ በገለልተኛ መንገድ አልተረጋገጠም። እነዚህ መውጫዎች ከመብራት መውጫ የተለዩ ናቸው።",
+   "fr": "Expérimental : le décodage de cette valeur n'a pas été vérifié de façon indépendante. Ces ports sont distincts de la sortie d'éclairage."
+  },
+  "issuesH": {
+   "he": "תקלות ושירות",
+   "en": "Faults and service",
+   "ar": "الأعطال والصيانة",
+   "ru": "Неисправности и обслуживание",
+   "am": "ስህተቶችና አገልግሎት",
+   "fr": "Défauts et entretien"
+  },
+  "issuesActive": {
+   "he": "תקלות פעילות/שמורות",
+   "en": "Active/stored faults",
+   "ar": "الأعطال النشطة/المحفوظة",
+   "ru": "Активные/сохранённые неисправности",
+   "am": "ንቁ/የተቀመጡ ስህተቶች",
+   "fr": "Défauts actifs/enregistrés"
+  },
+  "serviceSet": {
+   "he": "תזכורת שירות מוגדרת",
+   "en": "Service reminder set",
+   "ar": "تذكير الصيانة مضبوط",
+   "ru": "Напоминание об обслуживании задано",
+   "am": "የአገልግሎት ማስታወሻ ተዘጋጅቷል",
+   "fr": "Rappel d'entretien défini"
+  },
+  "copyBtn": {
+   "he": "העתק סיכום לשליחה",
+   "en": "Copy summary to send",
+   "ar": "انسخ الملخص للإرسال",
+   "ru": "Скопировать сводку для отправки",
+   "am": "ማጠቃለያውን ለመላክ ቅዳ",
+   "fr": "Copier le résumé à envoyer"
+  },
+  "again": {
+   "he": "סרוק שוב",
+   "en": "Scan again",
+   "ar": "افحص مجددًا",
+   "ru": "Сканировать снова",
+   "am": "እንደገና ቃኝ",
+   "fr": "Scanner à nouveau"
+  },
+  "scanTime": {
+   "he": "זמן הסריקה: ",
+   "en": "Scan time: ",
+   "ar": "وقت الفحص: ",
+   "ru": "Время сканирования: ",
+   "am": "የቅኝት ጊዜ፦ ",
+   "fr": "Heure du scan : "
+  },
+  "copied": {
+   "he": "הועתק",
+   "en": "Copied",
+   "ar": "تم النسخ",
+   "ru": "Скопировано",
+   "am": "ተቀድቷል",
+   "fr": "Copié"
+  },
+  "copyFail": {
+   "he": "ההעתקה נכשלה",
+   "en": "Copy failed",
+   "ar": "فشل النسخ",
+   "ru": "Не удалось скопировать",
+   "am": "መቅዳት አልተሳካም",
+   "fr": "Échec de la copie"
+  },
+  "sumTitle": {
+   "he": "סריקת Bosch Smart System",
+   "en": "Bosch Smart System scan",
+   "ar": "فحص Bosch Smart System",
+   "ru": "Сканирование Bosch Smart System",
+   "am": "የBosch Smart System ቅኝት",
+   "fr": "Scan Bosch Smart System"
+  },
+  "sumDemo": {
+   "he": " (הדגמה)",
+   "en": " (demo)",
+   "ar": " (تجريبي)",
+   "ru": " (демо)",
+   "am": " (ማሳያ)",
+   "fr": " (démo)"
+  },
+  "sumLight": {
+   "he": "תאורה מותקנת (0x1820): ",
+   "en": "Lights installed (0x1820): ",
+   "ar": "الإضاءة مركّبة (0x1820): ",
+   "ru": "Освещение установлено (0x1820): ",
+   "am": "መብራት ተጭኗል (0x1820)፦ ",
+   "fr": "Éclairage installé (0x1820) : "
+  },
+  "sumOn": {
+   "he": "תאורה דולקת: ",
+   "en": "Light on: ",
+   "ar": "الإضاءة تعمل: ",
+   "ru": "Освещение включено: ",
+   "am": "መብራት በርቷል፦ ",
+   "fr": "Éclairage allumé : "
+  },
+  "sumMode": {
+   "he": "מצב תאורה: ",
+   "en": "Light mode: ",
+   "ar": "وضع الإضاءة: ",
+   "ru": "Режим освещения: ",
+   "am": "የመብራት ሁነታ፦ ",
+   "fr": "Mode d'éclairage : "
+  },
+  "sumPower": {
+   "he": ", הספק: ",
+   "en": ", power: ",
+   "ar": "، القدرة: ",
+   "ru": ", мощность: ",
+   "am": "፣ ኃይል፦ ",
+   "fr": ", puissance : "
+  },
+  "sumDu": {
+   "he": "יחידת הינע: ",
+   "en": "Drive unit: ",
+   "ar": "وحدة القيادة: ",
+   "ru": "Мотор: ",
+   "am": "የሞተር ክፍል፦ ",
+   "fr": "Moteur : "
+  },
+  "sumRc": {
+   "he": "בקר: ",
+   "en": "Remote: ",
+   "ar": "وحدة التحكم: ",
+   "ru": "Пульт: ",
+   "am": "መቆጣጠሪያ፦ ",
+   "fr": "Télécommande : "
+  },
+  "sumBat": {
+   "he": "סוללה: ",
+   "en": "Battery: ",
+   "ar": "البطارية: ",
+   "ru": "Аккумулятор: ",
+   "am": "ባትሪ፦ ",
+   "fr": "Batterie : "
+  },
+  "sumCharge": {
+   "he": ", טעינה ",
+   "en": ", charge ",
+   "ar": "، الشحن ",
+   "ru": ", заряд ",
+   "am": "፣ ኃይል ",
+   "fr": ", charge "
+  },
+  "sumHealth": {
+   "he": ", בריאות ",
+   "en": ", health ",
+   "ar": "، الصحة ",
+   "ru": ", состояние ",
+   "am": "፣ ጤና ",
+   "fr": ", santé "
+  },
+  "sumCycles": {
+   "he": ", מחזורים ",
+   "en": ", cycles ",
+   "ar": "، الدورات ",
+   "ru": ", циклов ",
+   "am": "፣ ዑደቶች ",
+   "fr": ", cycles "
+  },
+  "sumPorts": {
+   "he": "Low/High Power Port: ",
+   "en": "Low/High Power Port: ",
+   "ar": "Low/High Power Port: ",
+   "ru": "Low/High Power Port: ",
+   "am": "Low/High Power Port፦ ",
+   "fr": "Low/High Power Port : "
+  },
+  "sumIssues": {
+   "he": "תקלות: ",
+   "en": "Faults: ",
+   "ar": "الأعطال: ",
+   "ru": "Неисправности: ",
+   "am": "ስህተቶች፦ ",
+   "fr": "Défauts : "
+  },
+  "sumSpeed": {
+   "he": "מחלקת מהירות: ",
+   "en": "Speed class: ",
+   "ar": "فئة السرعة: ",
+   "ru": "Класс скорости: ",
+   "am": "የፍጥነት ምድብ፦ ",
+   "fr": "Classe de vitesse : "
+  },
+  "sumAssist": {
+   "he": ", ניתוק סיוע: ",
+   "en": ", assist cut-off: ",
+   "ar": "، قطع المساعدة: ",
+   "ru": ", отключение помощи: ",
+   "am": "፣ የእርዳታ መቋረጥ፦ ",
+   "fr": ", coupure de l'assistance : "
+  },
+  "sumIssue": {
+   "he": "תקלה ",
+   "en": "Fault ",
+   "ar": "عطل ",
+   "ru": "Неисправность ",
+   "am": "ስህተት ",
+   "fr": "Défaut "
+  },
+  "step1": {
+   "he": "הדלק את האופניים (סוללה מחוברת, לחיצה על כפתור ההפעלה בבקר).",
+   "en": "Switch the bike on (battery connected, press the power button on the remote).",
+   "ar": "شغّل الدراجة (البطارية موصولة، واضغط زر التشغيل في وحدة التحكم).",
+   "ru": "Включите велосипед (аккумулятор подключён, нажмите кнопку питания на пульте).",
+   "am": "ብስክሌቱን ያብሩ (ባትሪው የተገናኘ፣ በመቆጣጠሪያው ላይ የማብሪያ ቁልፍን ይጫኑ)።",
+   "fr": "Allumez le vélo (batterie branchée, appui sur le bouton marche de la télécommande)."
+  },
+  "step2": {
+   "he": "פתח את מכסה ה־USB־C מתחת לבקר ה־Purion 200.",
+   "en": "Open the USB-C cover under the Purion 200 remote.",
+   "ar": "افتح غطاء USB-C أسفل وحدة التحكم Purion 200.",
+   "ru": "Откройте крышку USB-C под пультом Purion 200.",
+   "am": "ከPurion 200 መቆጣጠሪያ በታች ያለውን የUSB-C ሽፋን ይክፈቱ።",
+   "fr": "Ouvrez le cache USB-C sous la télécommande Purion 200."
+  },
+  "step3": {
+   "he": "חבר כבל USB־C [[b]]נתונים[[/b]] (לא כבל טעינה בלבד) בין הבקר לטלפון. אם הטלפון עם USB־C, כבל USB־C ל־USB־C מתאים. אחרת השתמש במתאם OTG.",
+   "en": "Connect a [[b]]data[[/b]] USB-C cable (not a charge-only cable) between the remote and your phone. If the phone has USB-C, a USB-C to USB-C cable works. Otherwise use an OTG adapter.",
+   "ar": "وصّل كابل USB-C [[b]]للبيانات[[/b]] (وليس للشحن فقط) بين وحدة التحكم والهاتف. إذا كان الهاتف بمنفذ USB-C فيناسبه كابل USB-C إلى USB-C. وإلا فاستخدم محوّل OTG.",
+   "ru": "Подключите [[b]]кабель для данных[[/b]] USB-C (не только для зарядки) между пультом и телефоном. Если у телефона USB-C, подойдёт кабель USB-C – USB-C. Иначе используйте переходник OTG.",
+   "am": "በመቆጣጠሪያውና በስልኩ መካከል የ[[b]]ዳታ[[/b]] USB-C ገመድ ያገናኙ (ለመሙላት ብቻ የሆነ አይደለም)። ስልኩ USB-C ካለው USB-C ወደ USB-C ገመድ ይሰራል። ካልሆነ የOTG አስማሚ ይጠቀሙ።",
+   "fr": "Branchez un câble USB-C [[b]]de données[[/b]] (pas un câble de charge seule) entre la télécommande et le téléphone. Si le téléphone a un port USB-C, un câble USB-C vers USB-C convient. Sinon, utilisez un adaptateur OTG."
+  },
+  "step4": {
+   "he": "לחץ על הכפתור למטה ובחר את מכשיר Bosch בחלון שנפתח. אשר גם את בקשת הגישה של אנדרואיד.",
+   "en": "Tap the button below and pick the Bosch device in the window that opens. Also accept the Android access request.",
+   "ar": "اضغط الزر أدناه واختر جهاز Bosch في النافذة التي تفتح. وافق أيضًا على طلب الوصول من أندرويد.",
+   "ru": "Нажмите кнопку ниже и выберите устройство Bosch в открывшемся окне. Также подтвердите запрос доступа Android.",
+   "am": "ከታች ያለውን ቁልፍ ይጫኑና በሚከፈተው መስኮት የBosch መሣሪያውን ይምረጡ። የአንድሮይድን የመዳረሻ ጥያቄም ይፍቀዱ።",
+   "fr": "Appuyez sur le bouton ci-dessous et choisissez l'appareil Bosch dans la fenêtre qui s'ouvre. Acceptez aussi la demande d'accès d'Android."
+  },
+  "advWarn": {
+   "he": "אזהרה.",
+   "en": "Warning.",
+   "ar": "تحذير.",
+   "ru": "Предупреждение.",
+   "am": "ማስጠንቀቂያ።",
+   "fr": "Avertissement."
+  },
+  "advIntro": {
+   "he": "המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.",
+   "en": "Advanced mode (in English) can send write commands to the bike's motor. It is experimental, unofficial and not affiliated with Bosch. This scan page stays read-only.",
+   "ar": "الوضع المتقدم (بالإنجليزية) قد يرسل أوامر كتابة إلى محرك الدراجة. وهو تجريبي وغير رسمي ولا علاقة له بـ Bosch. تبقى صفحة الفحص هذه للقراءة فقط.",
+   "ru": "Расширенный режим (на английском) может отправлять команды записи в мотор велосипеда. Он экспериментальный, неофициальный и не связан с Bosch. Эта страница сканирования остаётся только для чтения.",
+   "am": "የላቀው ሁነታ (በእንግሊዝኛ) የመጻፍ ትዕዛዞችን ወደ ብስክሌቱ ሞተር ሊልክ ይችላል። ሙከራዊ፣ ይፋዊ ያልሆነና ከBosch ጋር ግንኙነት የሌለው ነው። ይህ የቅኝት ገጽ ለንባብ ብቻ ይቆያል።",
+   "fr": "Le mode avancé (en anglais) peut envoyer des commandes d'écriture au moteur du vélo. Il est expérimental, non officiel et sans lien avec Bosch. Cette page de scan reste en lecture seule."
+  },
+  "advL1": {
+   "he": "כתיבה לא נכונה עלולה לפגוע במערכת ההנעה או בבקר, ואין ביטול אוטומטי. ייתכן שיידרש תיקון אצל יבואן או Bosch.",
+   "en": "A wrong write can damage the drive unit or controller. There is no automatic undo. A repair by the importer or Bosch may be needed.",
+   "ar": "قد تتلف الكتابة الخاطئة وحدة القيادة أو وحدة التحكم، ولا يوجد تراجع تلقائي. وقد يلزم إصلاح لدى المستورد أو Bosch.",
+   "ru": "Неверная запись может повредить мотор или пульт, автоматической отмены нет. Может потребоваться ремонт у импортёра или Bosch.",
+   "am": "የተሳሳተ ጽሑፍ የሞተር ክፍሉን ወይም መቆጣጠሪያውን ሊጎዳ ይችላል፣ አውቶማቲክ መመለሻም የለም። በአስመጪው ወይም በBosch ጥገና ሊያስፈልግ ይችላል።",
+   "fr": "Une écriture incorrecte peut endommager le moteur ou la télécommande, et il n'y a pas d'annulation automatique. Une réparation par l'importateur ou Bosch peut être nécessaire."
+  },
+  "advL2": {
+   "he": "שינוי הגדרות עלול לבטל את האחריות של היצרן או של היבואן.",
+   "en": "Changing settings can void the manufacturer or importer warranty.",
+   "ar": "قد يؤدي تغيير الإعدادات إلى إلغاء ضمان الشركة المصنّعة أو المستورد.",
+   "ru": "Изменение настроек может аннулировать гарантию производителя или импортёра.",
+   "am": "ቅንብሮችን መቀየር የአምራቹን ወይም የአስመጪውን ዋስትና ሊሽር ይችላል።",
+   "fr": "Modifier les réglages peut annuler la garantie du fabricant ou de l'importateur."
+  },
+  "advL3": {
+   "he": "בישראל נוהל משרד התחבורה ה־02־2019 קובע הספק מרבי של 250 וואט וניתוק הסיוע מעל 25 קמ\"ש. שינוי מהירות, הספק או הגדרות תאורה עלול להוציא את האופניים מהכללים האלה. הרכיבה עליהם אז באחריותך המשפטית בלבד.",
+   "en": "In Israel, Transport Ministry procedure H-02-2019 sets a 250 W maximum and assist cut-off above 25 km/h. Changing speed, power or light settings can take the bike outside these rules. Riding it is then your sole legal responsibility.",
+   "ar": "في إسرائيل، يحدد إجراء وزارة المواصلات H-02-2019 حدًا أقصى للقدرة 250 واط وقطع المساعدة فوق 25 كم/س. قد يُخرج تغيير السرعة أو القدرة أو إعدادات الإضاءة الدراجة عن هذه القواعد. وعندها تكون قيادتها على مسؤوليتك القانونية وحدك.",
+   "ru": "В Израиле процедура Минтранса H-02-2019 ограничивает мощность 250 Вт и отключение помощи выше 25 км/ч. Изменение скорости, мощности или настроек света может вывести велосипед за эти рамки. Тогда езда на нём целиком на вашей юридической ответственности.",
+   "am": "በእስራኤል የትራንስፖርት ሚኒስቴር ሂደት H-02-2019 ከፍተኛውን 250 ዋት እና ከ25 ኪ.ሜ/ሰ በላይ የእርዳታ መቋረጥ ይደነግጋል። ፍጥነትን፣ ኃይልን ወይም የመብራት ቅንብሮችን መቀየር ብስክሌቱን ከእነዚህ ደንቦች ውጭ ሊያደርገው ይችላል። ከዚያ በኋላ መንዳቱ የእርስዎ ብቻ የሕግ ኃላፊነት ነው።",
+   "fr": "En Israël, la procédure H-02-2019 du ministère des Transports fixe un maximum de 250 W et une coupure de l'assistance au-delà de 25 km/h. Modifier la vitesse, la puissance ou les réglages d'éclairage peut sortir le vélo de ces règles. Rouler avec relève alors de votre seule responsabilité légale."
+  },
+  "advL4": {
+   "he": "גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.",
+   "en": "Even after continuing, every write in advanced mode needs a separate confirmation.",
+   "ar": "حتى بعد المتابعة، تتطلب كل كتابة في الوضع المتقدم تأكيدًا منفصلًا.",
+   "ru": "Даже после перехода каждая запись в расширенном режиме требует отдельного подтверждения.",
+   "am": "ከቀጠሉ በኋላም በላቀው ሁነታ ውስጥ ያለ ማንኛውም ጽሑፍ የተለየ ማረጋገጫ ይፈልጋል።",
+   "fr": "Même après avoir continué, chaque écriture en mode avancé exige une confirmation distincte."
+  },
+  "langLabel": {
+   "he": "שפה",
+   "en": "Language",
+   "ar": "اللغة",
+   "ru": "Язык",
+   "am": "ቋንቋ",
+   "fr": "Langue"
+  },
+  "langChanged": {
+   "he": "השפה שונתה: {name}",
+   "en": "Language changed: {name}",
+   "ar": "تم تغيير اللغة: {name}",
+   "ru": "Язык изменён: {name}",
+   "am": "ቋንቋ ተቀይሯል፦ {name}",
+   "fr": "Langue changée : {name}"
+  },
+  "draftNote": {
+   "he": "",
+   "en": "Machine translation, not reviewed. If in doubt, the Hebrew version is authoritative.",
+   "ar": "ترجمة آلية غير مراجعة. عند الشك، النسخة العبرية هي المرجع.",
+   "ru": "Машинный перевод, не проверен. В случае сомнений приоритет у версии на иврите.",
+   "am": "በማሽን የተተረጎመ፣ ያልተመረመረ። በጥርጣሬ ጊዜ የዕብራይስጡ ስሪት ወሳኝ ነው።",
+   "fr": "Traduction automatique, non vérifiée. En cas de doute, la version hébraïque fait foi."
+  }
+ }
+}
