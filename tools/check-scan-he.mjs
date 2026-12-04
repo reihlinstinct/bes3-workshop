@@ -37,10 +37,13 @@ t('insecure context blocked', !env('Mozilla/5.0 (Linux; Android 14; Pixel 8) Chr
 t('scan.html has no direct link to index.html', !/href="index\.html/.test(html) && !/workshop\.html/.test(html));
 t('advanced gate has typed input and disabled button', /id="advAck"/.test(html) && /id="advGo"[^>]*disabled/.test(html));
 t('advanced gate accepts only the exact phrase', S.advPhraseOk('אני אחראי לבדי') && S.advPhraseOk('  אני   אחראי לבדי ') && !S.advPhraseOk('אני אחראי') && !S.advPhraseOk(''));
-t('advanced gate mentions the 25 km/h rule', html.includes('25 קמ"ש'));
+t('advanced gate mentions the 25 km/h rule (he default, en on switch)', html.includes('25 קמ"ש') && S.ADV_I18N.en.text.includes('25 km/h') && S.ADV_I18N.he.text.includes('25 קמ"ש'));
+t('advanced gate shows one language at a time: default he, no English warning in static HTML', !/Warning\./.test(html) && /id="advBody" lang="he" dir="rtl"/.test(html));
+t('language switch buttons expose aria-pressed', /id="advLangHe"[^>]*aria-pressed="true"/.test(html) && /id="advLangEn"[^>]*aria-pressed="false"/.test(html));
+t('each language sets dir', S.ADV_I18N.he.dir === 'rtl' && S.ADV_I18N.en.dir === 'ltr');
 t('gate accepts the English phrase', S.advPhraseOk('I agree that this is on my sole responsibility') && !S.advPhraseOk('I agree'));
 t('a11y: skip link, live regions, labelled progress', /class="skip"/.test(html) && /id="errBox" role="alert"/.test(html) && /id="prog"[^>]*role="progressbar"/.test(html));
 t('a11y: focus-visible styles and reduced motion', /:focus-visible/.test(html) && /prefers-reduced-motion/.test(html));
 t('a11y: decorative svgs hidden from screen readers', !/<svg (?![^>]*aria-hidden)/.test(html));
-t('a11y: English gate text is marked lang=en', /lang="en" dir="ltr"/.test(html));
+t('a11y: English switch label is marked lang=en', /id="advLangEn"[^>]*lang="en"/.test(html));
 process.exit(fail ? 1 : 0);
