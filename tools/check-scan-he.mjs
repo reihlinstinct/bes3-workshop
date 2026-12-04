@@ -94,7 +94,7 @@ function realisticDom() {
   const byId = {}; const i18n = []; const aria = [];
   const mkEl = (id, key, ariaKey, text) => ({ id, attrs: {}, _t: text || '', _h: '', style: {}, children: [], className: '', value: '', disabled: false,
     classList: { _s: new Set(), add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, toggle(c, f) { if (f === undefined ? !this._s.has(c) : f) this._s.add(c); else this._s.delete(c); }, contains(c) { return this._s.has(c); } },
-    addEventListener() {}, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return k === 'data-i18n' ? key : k === 'data-i18n-aria' ? ariaKey : this.attrs[k] === undefined ? null : this.attrs[k]; }, appendChild(c) { this.children.push(c); }, focus() {},
+    addEventListener(ev, fn) { (this.h = this.h || {})[ev] = fn; }, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return k === 'data-i18n' ? key : k === 'data-i18n-aria' ? ariaKey : this.attrs[k] === undefined ? null : this.attrs[k]; }, appendChild(c) { this.children.push(c); }, focus() {},
     set textContent(v) { this._t = String(v); }, get textContent() { return this._t; }, set innerHTML(v) { this._h = String(v); }, get innerHTML() { return this._h; } });
   for (const m of html.matchAll(/<(\w+)([^>]*)>([^<]*)/g)) {
     const attrs = m[2]; const id = (attrs.match(/\bid="([^"]+)"/) || [])[1]; const key = (attrs.match(/data-i18n="([^"]+)"/) || [])[1]; const ak = (attrs.match(/data-i18n-aria="([^"]+)"/) || [])[1];
@@ -131,4 +131,21 @@ for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offl
   t('strings load failure (' + name + '): error block renders its Hebrew title, body and steps', eh.includes(heStrings['err.notfound.title'] || '\u0000') || eh.includes('לא נבחר'));
   t('strings load failure (' + name + '): every key resolves to Hebrew through t()', Object.keys(heStrings).every((k) => S2.t(k) === heStrings[k]));
 }
+
+// 5. Update route and shop note (read-only; official links only)
+t('update card has a typed-acceptance field and a hidden route container', /id="updAck"/.test(html) && /id="updRoute" class="hidden"/.test(html));
+t('Bluetooth warning says it was not tested (all languages)', codes.every((c) => /not been tested|לא נבדק|لم يتم اختبار|не проверялось|አልተፈተነም|n'a pas été testée/.test(doc.strings.updWarnText[c])));
+t('update route only links to official hosts', [...js.matchAll(/'(https:\/\/[^']+)'/g)].map((m) => new URL(m[1]).hostname).every((h) => ['help.bosch-ebike.com', 'www.bosch-ebike.com', 'bike.shimano.com', 'www.pedalim.co.il'].includes(h)));
+t('shop note does not claim official Bosch service status', codes.every((c) => !/^.*(is an official|רשמית מטעם)/i.test(doc.strings.shopNote[c])));
+{
+  const { st, dom } = await failedLoad(() => Promise.resolve({ ok: true, json: async () => doc }));
+  t('update route stays hidden until the phrase is typed', dom.byId.updRoute.innerHTML === '' && dom.byId.updRoute.classList.contains('hidden'));
+  dom.byId.updAck.value = 'I accept the terms'; dom.byId.updAck.h.input();
+  t('update route shows official links after the exact phrase', /help\.bosch-ebike\.com/.test(dom.byId.updRoute.innerHTML) && /bike\.shimano\.com/.test(dom.byId.updRoute.innerHTML) && !dom.byId.updRoute.classList.contains('hidden'));
+  dom.byId.updAck.value = 'accept'; dom.byId.updAck.h.input();
+  t('update route hides again for a wrong phrase', dom.byId.updRoute.innerHTML === '');
+  const { st: st2, dom: dom2 } = await failedLoad(() => Promise.reject(new Error('offline')));
+  t('shop links render with the embedded fallback', /pedalim\.co\.il\/polygon-kalosi-v3/.test(dom2.byId.shopLinks.innerHTML));
+}
+
 process.exit(fail ? 1 : 0);
