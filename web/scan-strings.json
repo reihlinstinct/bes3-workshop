@@ -1235,6 +1235,126 @@
    "ru": "Машинный перевод, не проверен. В случае сомнений приоритет у версии на иврите.",
    "am": "በማሽን የተተረጎመ፣ ያልተመረመረ። በጥርጣሬ ጊዜ የዕብራይስጡ ስሪት ወሳኝ ነው።",
    "fr": "Traduction automatique, non vérifiée. En cas de doute, la version hébraïque fait foi."
+  },
+  "updH": {
+   "he": "עדכונים",
+   "en": "Updates",
+   "ar": "التحديثات",
+   "ru": "Обновления",
+   "am": "ማዘመኛዎች",
+   "fr": "Mises à jour"
+  },
+  "updWhy": {
+   "he": "הדף הזה לא מעדכן קושחה בעצמו. עדכון שנקטע באמצע (ניתוק, סוללה נמוכה) עלול להפוך יחידה ללבנה, ולכן הדרך הרשמית של היצרן בטוחה יותר. מה שהדף כן עושה: מציג את גרסאות התוכנה שנקראו מהאופניים ומפנה לדרך הזאת.",
+   "en": "This page does not update firmware itself. An update interrupted halfway (disconnect, low battery) can leave a unit unusable, so the manufacturer's official route is the safer one. What it does: show the software versions read from the bike and point to that route.",
+   "ar": "هذه الصفحة لا تحدّث البرنامج الثابت بنفسها. قد يؤدي تحديث ينقطع في منتصفه (انقطاع الاتصال، بطارية منخفضة) إلى تعطّل الوحدة، لذا فمسار المصنّع الرسمي أكثر أمانًا. ما تفعله الصفحة: تعرض إصدارات البرنامج المقروءة من الدراجة وتحيل إلى هذا المسار.",
+   "ru": "Эта страница сама не обновляет прошивку. Прерванное обновление (обрыв связи, низкий заряд) может вывести блок из строя, поэтому официальный путь производителя безопаснее. Что она делает: показывает версии ПО, считанные с велосипеда, и ведёт на этот путь.",
+   "am": "ይህ ገጽ ፈርምዌርን በራሱ አያዘምንም። በመሃል የተቋረጠ ማዘመኛ (ግንኙነት መቋረጥ፣ ዝቅተኛ ባትሪ) ክፍሉን ሊያበላሸው ይችላል፣ ስለዚህ የአምራቹ ኦፊሴላዊ መንገድ የተሻለ ደህንነት አለው። ገጹ የሚያደርገው ከብስክሌቱ የተነበቡ የሶፍትዌር ስሪቶችን ማሳየትና ወደዚህ መንገድ ማመልከት ነው።",
+   "fr": "Cette page ne met pas à jour le micrologiciel elle-même. Une mise à jour interrompue (déconnexion, batterie faible) peut rendre une unité inutilisable ; la voie officielle du fabricant est donc plus sûre. Ce que fait la page : afficher les versions logicielles lues sur le vélo et renvoyer vers cette voie."
+  },
+  "updWarnText": {
+   "he": "כתיבה או עדכון קושחה דרך בלוטות' באמצעות הדף הזה לא נבדקו. דף הסריקה רק קורא ומציג גרסאות, ולא מעדכן דבר. לעדכון השתמשו באפליקציה או בכלי הרשמי של היצרן, או בחנות. המצב המתקדם הנפרד ניסיוני ולא רשמי.",
+   "en": "Writing or updating firmware over Bluetooth through this page has not been tested. This scan page only reads and shows versions, and does not update anything. To update, use the manufacturer's official app or tool, or a shop. The separate advanced mode is experimental and unofficial.",
+   "ar": "لم يتم اختبار كتابة البرنامج الثابت أو تحديثه عبر البلوتوث من خلال هذه الصفحة. صفحة الفحص هذه تقرأ وتعرض الإصدارات فقط ولا تحدّث أي شيء. للتحديث استخدم تطبيق المصنّع أو أداته الرسمية أو متجرًا. الوضع المتقدم المنفصل تجريبي وغير رسمي.",
+   "ru": "Запись и обновление прошивки по Bluetooth через эту страницу не проверялись. Страница сканирования только читает и показывает версии, ничего не обновляет. Для обновления используйте официальное приложение или инструмент производителя либо мастерскую. Отдельный расширенный режим экспериментальный и неофициальный.",
+   "am": "በዚህ ገጽ በኩል በብሉቱዝ ፈርምዌርን መጻፍ ወይም ማዘመን አልተፈተነም። ይህ የቅኝት ገጽ ስሪቶችን ብቻ ያነባል ያሳያል፣ ምንም አያዘምንም። ለማዘመን የአምራቹን ኦፊሴላዊ መተግበሪያ ወይም መሣሪያ ወይም ሱቅ ይጠቀሙ። የተለየው የላቀ ሁነታ የሙከራና ኦፊሴላዊ ያልሆነ ነው።",
+   "fr": "L'écriture ou la mise à jour du micrologiciel en Bluetooth via cette page n'a pas été testée. Cette page de scan se contente de lire et d'afficher les versions, et ne met rien à jour. Pour mettre à jour, utilisez l'application ou l'outil officiel du fabricant, ou un magasin. Le mode avancé distinct est expérimental et non officiel."
+  },
+  "updLabel": {
+   "he": "כדי להציג את דרך העדכון הקלד במדויק: [[b]]אני מקבל את התנאים[[/b]]",
+   "en": "To show the update route, type exactly: [[b]]I accept the terms[[/b]]",
+   "ar": "لإظهار مسار التحديث اكتب بالضبط: [[b]]I accept the terms[[/b]]",
+   "ru": "Чтобы показать путь обновления, введите точно: [[b]]I accept the terms[[/b]]",
+   "am": "የማዘመኛውን መንገድ ለማሳየት በትክክል ይጻፉ፦ [[b]]I accept the terms[[/b]]",
+   "fr": "Pour afficher la voie de mise à jour, tapez exactement : [[b]]I accept the terms[[/b]]"
+  },
+  "updStatus": {
+   "he": "דרך העדכון מוסתרת עד להקלדת הנוסח המדויק.",
+   "en": "The update route stays hidden until the exact text is typed.",
+   "ar": "يبقى مسار التحديث مخفيًا حتى تُكتب العبارة الدقيقة.",
+   "ru": "Путь обновления скрыт, пока не введён точный текст.",
+   "am": "ትክክለኛው ጽሑፍ እስኪጻፍ ድረስ የማዘመኛው መንገድ ተደብቆ ይቆያል።",
+   "fr": "La voie de mise à jour reste masquée tant que le texte exact n'est pas saisi."
+  },
+  "updVersions": {
+   "he": "גרסאות שנקראו מהאופניים בסריקה האחרונה",
+   "en": "Versions read from the bike in the last scan",
+   "ar": "الإصدارات المقروءة من الدراجة في آخر فحص",
+   "ru": "Версии, считанные с велосипеда при последнем сканировании",
+   "am": "በመጨረሻው ቅኝት ከብስክሌቱ የተነበቡ ስሪቶች",
+   "fr": "Versions lues sur le vélo lors du dernier scan"
+  },
+  "updNoScan": {
+   "he": "עוד לא בוצעה סריקה, ולכן אין גרסאות להציג. סרקו קודם.",
+   "en": "No scan yet, so there are no versions to show. Scan first.",
+   "ar": "لم يتم إجراء فحص بعد، فلا توجد إصدارات لعرضها. افحص أولًا.",
+   "ru": "Сканирования ещё не было, показать версии нечем. Сначала выполните сканирование.",
+   "am": "ገና ቅኝት አልተደረገም፣ ስለዚህ የሚታዩ ስሪቶች የሉም። መጀመሪያ ይቃኙ።",
+   "fr": "Aucun scan pour l'instant, donc aucune version à afficher. Scannez d'abord."
+  },
+  "updRouteHead": {
+   "he": "דרך העדכון הרשמית",
+   "en": "Official update route",
+   "ar": "مسار التحديث الرسمي",
+   "ru": "Официальный путь обновления",
+   "am": "ኦፊሴላዊ የማዘመኛ መንገድ",
+   "fr": "Voie de mise à jour officielle"
+  },
+  "updBoschOta": {
+   "he": "Bosch: עדכון דרך האפליקציה eBike Flow (Bosch, מערכת Smart System)",
+   "en": "Bosch: update through the eBike Flow app (Smart System)",
+   "ar": "Bosch: التحديث عبر تطبيق eBike Flow (Smart System)",
+   "ru": "Bosch: обновление через приложение eBike Flow (Smart System)",
+   "am": "Bosch: በ eBike Flow መተግበሪያ ማዘመን (Smart System)",
+   "fr": "Bosch : mise à jour via l'application eBike Flow (Smart System)"
+  },
+  "updBoschVer": {
+   "he": "Bosch: הגרסאות העדכניות לכל רכיב",
+   "en": "Bosch: current software versions per component",
+   "ar": "Bosch: أحدث إصدارات البرنامج لكل مكوّن",
+   "ru": "Bosch: актуальные версии ПО по компонентам",
+   "am": "Bosch: ለእያንዳንዱ ክፍል የአሁኑ የሶፍትዌር ስሪቶች",
+   "fr": "Bosch : versions logicielles actuelles par composant"
+  },
+  "updBoschDealer": {
+   "he": "Bosch: שירות אצל חנות מורשית",
+   "en": "Bosch: service at an authorised dealer",
+   "ar": "Bosch: الخدمة لدى موزّع معتمد",
+   "ru": "Bosch: обслуживание у официального дилера",
+   "am": "Bosch: በተፈቀደ ሻጭ አገልግሎት",
+   "fr": "Bosch : service chez un revendeur agréé"
+  },
+  "updShimano": {
+   "he": "Shimano (למשל V2 עם DU-E5000): עדכון קושחה בכלי E-TUBE PROJECT הרשמי. הדף הזה לא מזהה או קורא מנוע Shimano.",
+   "en": "Shimano (for example V2 with DU-E5000): firmware updates with the official E-TUBE PROJECT. This page does not identify or read a Shimano motor.",
+   "ar": "Shimano (مثل V2 مع DU-E5000): تحديث البرنامج الثابت عبر E-TUBE PROJECT الرسمي. هذه الصفحة لا تتعرف على محرك Shimano ولا تقرأه.",
+   "ru": "Shimano (например V2 с DU-E5000): обновление прошивки в официальном E-TUBE PROJECT. Эта страница не определяет и не читает мотор Shimano.",
+   "am": "Shimano (ለምሳሌ V2 ከ DU-E5000 ጋር)፦ ፈርምዌርን በኦፊሴላዊው E-TUBE PROJECT ያዘምኑ። ይህ ገጽ የ Shimano ሞተርን አይለይም አያነብምም።",
+   "fr": "Shimano (par exemple V2 avec DU-E5000) : mise à jour du micrologiciel avec E-TUBE PROJECT officiel. Cette page n'identifie ni ne lit un moteur Shimano."
+  },
+  "shopNote": {
+   "he": "חנות פדלים בתלפיות (יד חרוצים 16, אזור תעשייה תלפיות, ירושלים, טלפון 02-6729904). בעל החנות אמר ישירות לבעל האתר שהם מוכרים ומטפלים בפנסים. זה דיווח מפיו, ולא אימתנו אותו באתר החנות או של Bosch. לא אימתנו שהחנות היא נקודת שירות מורשית של Bosch, ולא מצאנו את הפנס בקטלוג המקוון שלה. התקשרו וודאו לפני שמגיעים.",
+   "en": "The Pedalim shop in Talpiot (Yad Harutzim 16, Talpiot industrial area, Jerusalem, phone 02-6729904). The shop owner told the site owner directly that they sell and handle the lights. This is his report, not checked on the shop's site or Bosch's. We did not verify that the shop is an authorised Bosch service point, and we did not find the light in its online catalogue. Call and confirm before you go.",
+   "ar": "متجر Pedalim في تلبيوت (Yad Harutzim 16، المنطقة الصناعية تلبيوت، القدس، هاتف 02-6729904). قال صاحب المتجر مباشرة لصاحب الموقع إنهم يبيعون المصابيح ويتولون تركيبها. هذا ما أفاد به، ولم نتحقق منه في موقع المتجر أو موقع Bosch. لم نتحقق من أن المتجر نقطة خدمة معتمدة من Bosch، ولم نجد المصباح في كتالوجه الإلكتروني. اتصل وتأكد قبل الذهاب.",
+   "ru": "Магазин Pedalim в Тальпиоте (Yad Harutzim 16, промзона Тальпиот, Иерусалим, тел. 02-6729904). Владелец магазина лично сказал владельцу сайта, что они продают фары и занимаются ими. Это его слова, на сайте магазина и на сайте Bosch они не проверены. Мы не подтвердили, что магазин является авторизованным сервисом Bosch, и не нашли фару в его онлайн-каталоге. Позвоните и уточните заранее.",
+   "am": "በታልፒዮት የሚገኘው የ Pedalim ሱቅ (Yad Harutzim 16፣ የታልፒዮት ኢንዱስትሪ ቀጠና፣ ኢየሩሳሌም፣ ስልክ 02-6729904)። የሱቁ ባለቤት መብራቶቹን እንደሚሸጡና እንደሚይዙ ለድረ-ገጹ ባለቤት በቀጥታ ነግሯል። ይህ የእሱ ሪፖርት ነው፣ በሱቁም ሆነ በ Bosch ድረ-ገጽ አልተረጋገጠም። ሱቁ የተፈቀደ የ Bosch አገልግሎት ነጥብ መሆኑን አላረጋገጥንም፣ መብራቱንም በመስመር ላይ ካታሎጉ አላገኘንም። ከመሄድዎ በፊት ደውለው ያረጋግጡ።",
+   "fr": "Le magasin Pedalim à Talpiot (Yad Harutzim 16, zone industrielle de Talpiot, Jérusalem, tél. 02-6729904). Le propriétaire du magasin a dit directement au propriétaire du site qu'ils vendent et gèrent les éclairages. C'est son témoignage, non vérifié sur le site du magasin ni sur celui de Bosch. Nous n'avons pas vérifié que le magasin est un point de service agréé Bosch, et nous n'avons pas trouvé l'éclairage dans son catalogue en ligne. Appelez pour confirmer avant d'y aller."
+  },
+  "shopLink": {
+   "he": "האתר של פדלים",
+   "en": "Pedalim website",
+   "ar": "موقع Pedalim",
+   "ru": "Сайт Pedalim",
+   "am": "የ Pedalim ድረ-ገጽ",
+   "fr": "Site de Pedalim"
+  },
+  "shopLinkV3": {
+   "he": "עמוד ה־Kalosi V3 אצל פדלים",
+   "en": "Kalosi V3 page at Pedalim",
+   "ar": "صفحة Kalosi V3 لدى Pedalim",
+   "ru": "Страница Kalosi V3 у Pedalim",
+   "am": "የ Kalosi V3 ገጽ በ Pedalim",
+   "fr": "Page Kalosi V3 chez Pedalim"
   }
  }
 }
