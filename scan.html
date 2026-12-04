@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0f766e">
-<title>סריקת בוש Smart System (קריאה בלבד)</title>
+<title data-i18n="title">סריקת בוש Smart System (קריאה בלבד)</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root{--onacc:#fff;--bg:#f3f5f7;--card:#fff;--ink:#14212b;--mute:#5b6b78;--line:#e1e6ea;--ok:#117a45;--okbg:#e4f6ec;--bad:#b42318;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--na:#586774;--nabg:#eceff2;--acc:#0f766e;--accbg:#d9f1ee;--r:16px}
@@ -26,8 +26,8 @@ h1{font-size:1.3rem;margin:8px 0 2px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .row .k{color:var(--mute)}
-.row .v{font-weight:600;text-align:left;direction:ltr;unicode-bidi:plaintext;word-break:break-word}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.9rem}
+.row .v{font-weight:600;text-align:end;direction:ltr;unicode-bidi:plaintext;word-break:break-word}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.9rem}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.na{background:var(--nabg);color:var(--na)}
 .hero{border-width:2px;padding:18px 16px}
 .hero.ok{border-color:var(--ok)}.hero.bad{border-color:var(--bad)}.hero.warn{border-color:var(--warn)}.hero.na{border-color:var(--na)}
@@ -47,7 +47,7 @@ h1{font-size:1.3rem;margin:8px 0 2px}
 .big-num{font-size:1.7rem;font-weight:800;direction:ltr;display:inline-block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--nabg);border-radius:12px;padding:10px 12px}
-.tile .k{font-size:.8rem;color:var(--mute)}.tile .v{font-size:1.1rem;font-weight:700;direction:ltr;unicode-bidi:plaintext;text-align:right}
+.tile .k{font-size:.8rem;color:var(--mute)}.tile .v{font-size:1.1rem;font-weight:700;direction:ltr;unicode-bidi:plaintext;text-align:start}
 ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:6px 0}
 .prog{height:8px;background:var(--nabg);border-radius:99px;overflow:hidden;margin:12px 0 4px;direction:ltr}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .hidden{display:none!important}
@@ -63,46 +63,46 @@ code{direction:ltr;unicode-bidi:embed;background:var(--nabg);padding:1px 6px;bor
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;border:2px solid var(--acc);z-index:10}
 .skip:focus{top:8px}
-.advlang{display:flex;gap:8px;margin:0 0 8px}.advlang .btn{min-height:44px;margin-top:0;padding:6px 10px;font-size:.95rem}.advlang .btn[aria-pressed="true"]{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.langhost{display:flex;align-items:center;gap:6px;flex:none;margin-top:6px}.langlabel{font-size:.85rem;color:var(--mute)}.langsel{min-height:44px;min-width:76px;padding:6px 10px;font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#connectCard">דלג לתוכן</a>
+<a class="skip" href="#connectCard" data-i18n="skip">דלג לתוכן</a>
 <main id="main">
-  <h1>סריקת מערכת בוש Smart System</h1>
-  <p class="sub">קריאה בלבד. הדף הזה לא כותב דבר לאופניים.</p>
+  <div class="top"><h1 data-i18n="h1">סריקת מערכת בוש Smart System</h1><div id="langHost" class="langhost"></div></div>
+  <div id="langLive" class="sr" role="status" aria-live="polite"></div>
+  <p class="sub" data-i18n="sub">קריאה בלבד. הדף הזה לא כותב דבר לאופניים.</p>
 
   <div id="envAlert" role="alert"></div>
 
   <section class="card" id="connectCard">
-    <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><circle cx="12" cy="19" r="2"/><path d="M12 8 8 6M12 11l4-2"/><rect x="6" y="4" width="3" height="3" rx=".5"/><circle cx="17" cy="8" r="1.6"/></svg>חיבור וסריקה</h2>
-    <details id="stepsD" open><summary>הוראות חיבור</summary><ol class="steps">
+    <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><circle cx="12" cy="19" r="2"/><path d="M12 8 8 6M12 11l4-2"/><rect x="6" y="4" width="3" height="3" rx=".5"/><circle cx="17" cy="8" r="1.6"/></svg><span data-i18n="connectH">חיבור וסריקה</span></h2>
+    <details id="stepsD" open><summary data-i18n="stepsSum">הוראות חיבור</summary><ol class="steps" id="stepsList">
       <li>הדלק את האופניים (סוללה מחוברת, לחיצה על כפתור ההפעלה בבקר).</li>
       <li>פתח את מכסה ה־USB־C מתחת לבקר ה־Purion 200.</li>
       <li>חבר כבל USB־C <b>נתונים</b> (לא כבל טעינה בלבד) בין הבקר לטלפון. אם הטלפון עם USB־C, כבל USB־C ל־USB־C מתאים. אחרת השתמש במתאם OTG.</li>
       <li>לחץ על הכפתור למטה ובחר את מכשיר Bosch בחלון שנפתח. אשר גם את בקשת הגישה של אנדרואיד.</li>
     </ol></details>
-    <button class="btn" id="btnConnect" style="margin-top:14px">התחבר וסרוק</button>
-    <button class="btn sec" id="btnDemo">הדגמה (בלי אופניים)</button>
-    <div class="prog hidden" id="prog" role="progressbar" aria-label="התקדמות הסריקה" aria-valuemin="0" aria-valuemax="100"><i id="progBar"></i></div>
+    <button class="btn" id="btnConnect" style="margin-top:14px" data-i18n="connect">התחבר וסרוק</button>
+    <button class="btn sec" id="btnDemo" data-i18n="demo">הדגמה (בלי אופניים)</button>
+    <div class="prog hidden" id="prog" role="progressbar" aria-label="התקדמות הסריקה" data-i18n-aria="progAria" aria-valuemin="0" aria-valuemax="100"><i id="progBar"></i></div>
     <div class="note hidden" id="progLabel" aria-live="polite"></div>
   </section>
 
+  <p id="draftNote" class="note hidden"></p>
+
   <div id="errBox" role="alert"></div>
-  <div id="results" class="hidden" tabindex="-1" aria-live="polite" aria-label="תוצאות הסריקה"></div>
+  <div id="results" class="hidden" tabindex="-1" aria-live="polite" aria-label="תוצאות הסריקה" data-i18n-aria="resultsAria"></div>
 
   <div class="foot">
-    <div>הדף עובד כולו בדפדפן. שום נתון לא נשלח לשרת.</div>
-    <div>מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.</div>
+    <div data-i18n="foot1">הדף עובד כולו בדפדפן. שום נתון לא נשלח לשרת.</div>
+    <div data-i18n="foot2">מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.</div>
   </div>
   <details class="adv" id="advGate">
-    <summary id="advSummary">אפשרויות מתקדמות</summary>
-    <div class="advbody" id="advBody" lang="he" dir="rtl" role="group" aria-labelledby="advTitle">
-      <div class="advlang" role="group" aria-label="שפה / Language">
-        <button type="button" class="btn ghost advlangbtn" id="advLangHe" data-lang="he" lang="he" aria-pressed="true">עברית</button>
-        <button type="button" class="btn ghost advlangbtn" id="advLangEn" data-lang="en" lang="en" aria-pressed="false">English</button>
-      </div>
+    <summary id="advSummary" data-i18n="advSummary">אפשרויות מתקדמות</summary>
+    <div class="advbody" id="advBody" role="group" aria-labelledby="advTitle">
       <div id="advText">
         <p id="advTitle"><b>אזהרה.</b> המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.</p>
         <ul>
@@ -115,7 +115,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
       <label for="advAck" id="advLabel">כדי להמשיך הקלד במדויק: <b>אני מקבל את התנאים</b></label>
       <input id="advAck" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="advStatus">
       <div id="advStatus" class="note" role="status" aria-live="polite">הכפתור מושבת עד להקלדת הנוסח המדויק.</div>
-      <button class="btn ghost" id="advGo" type="button" disabled aria-disabled="true">המשך למצב מתקדם</button>
+      <button class="btn ghost" id="advGo" type="button" disabled aria-disabled="true" data-i18n="advGo">המשך למצב מתקדם</button>
     </div>
   </details>
 </main>
