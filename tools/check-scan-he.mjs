@@ -79,4 +79,22 @@ t('a11y: lang and dir on <html> are updated on change', /setAttribute\('lang', m
 t('a11y: skip link, live regions, labelled progress', /class="skip"/.test(html) && /id="errBox" role="alert"/.test(html) && /id="prog"[^>]*role="progressbar"/.test(html));
 t('a11y: focus-visible styles and reduced motion', /:focus-visible/.test(html) && /prefers-reduced-motion/.test(html));
 t('a11y: decorative svgs hidden from screen readers', !/<svg (?![^>]*aria-hidden)/.test(html));
+
+// 4. Strings document fails to load: the Hebrew markup in the page must stay, no raw keys.
+async function failedLoad(fetchImpl) {
+  const written = [];
+  const mk2 = () => ({ addEventListener() {}, setAttribute() {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return true; } }, style: {}, appendChild() {}, set innerHTML(v) { written.push(v); }, get innerHTML() { return ''; }, set textContent(v) { written.push(v); }, get textContent() { return ''; } });
+  const e2 = {};
+  const st = { clearTimeout, setTimeout, fetch: fetchImpl, navigator: { userAgent: '', languages: ['en'] }, document: { readyState: 'complete', getElementById: (id) => e2[id] || (e2[id] = mk2()), addEventListener() {}, documentElement: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, querySelectorAll: () => [], createElement: () => mk2() }, window: {}, location: { search: '' }, localStorage: { getItem() { return null; }, setItem() {} } };
+  st.window = st; st.window.Bes3Workshop = { on() {}, state: {} };
+  vm.createContext(st); vm.runInContext(js, st);
+  await new Promise((r) => setTimeout(r, 50));
+  return { st, written };
+}
+for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offline'))], ['http 404', () => Promise.resolve({ ok: false, status: 404 })], ['malformed document', () => Promise.resolve({ ok: true, json: async () => ({}) })]]) {
+  const { st, written } = await failedLoad(f);
+  t('strings load failure (' + name + '): page markup is not rewritten with raw keys', !written.some((w) => /\b(advWarn|advIntro|step1|advLabel|connect)\b/.test(String(w))) && !written.some((w) => /<li>/.test(String(w))));
+  t('strings load failure (' + name + '): html lang/dir stay Hebrew defaults', st.document.documentElement.attrs.lang === undefined && st.document.documentElement.attrs.dir === undefined);
+  t('strings load failure (' + name + '): t() returns Hebrew text, never the key', /[\u0590-\u05FF]/.test(st.Bes3Scan.t('advWarn')) && st.Bes3Scan.t('advWarn') !== 'advWarn');
+}
 process.exit(fail ? 1 : 0);
