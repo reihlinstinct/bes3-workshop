@@ -129,6 +129,11 @@ for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offl
   S2.showError({ name: 'NotFoundError', message: 'No device selected.' });
   const eh = dom.byId.errBox.innerHTML;
   t('strings load failure (' + name + '): error block renders its Hebrew title, body and steps', eh.includes(heStrings['err.notfound.title'] || '\u0000') || eh.includes('לא נבחר'));
+  // result cards: render() after a failed fetch must show Hebrew labels, never raw keys
+  st.Bes3Workshop.state = { values: { 'DriveUnit.PRODUCT_NAME': { status: 'ok', display: 'Drive Unit', value: 'Drive Unit' }, 'DriveUnit.SOFTWARE_VERSION': { status: 'ok', display: '19.54.0', value: '19.54.0' } }, components: { DriveUnit: true }, readAt: Date.now() };
+  let renderErr = null; try { S2.render(true); } catch (e) { renderErr = e; }
+  const rh = dom.byId.results.innerHTML;
+  t('strings load failure (' + name + '): render() runs and result-card labels are Hebrew, no raw keys', !renderErr && ['lightH', 'duH', 'rcH', 'batH', 'portsH', 'issuesH', 'copyBtn', 'again', 'model', 'sw', 'soc', 'cycles'].every((k) => rh.includes(heStrings[k]) && !new RegExp('>' + k + '<').test(rh)));
   t('strings load failure (' + name + '): every key resolves to Hebrew through t()', Object.keys(heStrings).every((k) => S2.t(k) === heStrings[k]));
 }
 
