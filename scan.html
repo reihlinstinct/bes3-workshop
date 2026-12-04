@@ -53,13 +53,15 @@ ol.steps{margin:0;padding-inline-start:22px}ol.steps li{margin:6px 0}
 .hidden{display:none!important}
 .demo{display:inline-block;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:2px 10px;font-weight:700;font-size:.85rem;margin-bottom:8px}
 .foot{color:var(--mute);font-size:.82rem;text-align:center;margin-top:18px}
-.foot a{color:var(--acc)}
+.foot a,#updRoute a,#shopLinks a{color:var(--acc)}
+#updRoute h3{font-size:1rem;margin:12px 0 4px}
+#updRoute li,#shopLinks li{margin:4px 0}
 details summary{cursor:pointer;font-weight:600;padding:8px 0}
 code{direction:ltr;unicode-bidi:embed;background:var(--nabg);padding:1px 6px;border-radius:6px;font-size:.85em}
 .adv{margin:18px 0 0;font-size:.85rem;color:var(--mute)}
 .adv summary{cursor:pointer}
 .adv .advbody{margin-top:8px;padding:12px;border:1px solid var(--bad);border-radius:12px;background:var(--badbg);color:var(--ink)}
-.adv input{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.card input[type=text],.adv input{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;border:2px solid var(--acc);z-index:10}
 .skip:focus{top:8px}
@@ -96,6 +98,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
   <div id="errBox" role="alert"></div>
   <div id="results" class="hidden" tabindex="-1" aria-live="polite" aria-label="תוצאות הסריקה" data-i18n-aria="resultsAria"></div>
 
+  <section class="card" id="updCard" aria-labelledby="updH">
+    <h2 id="updH" data-i18n="updH">עדכונים</h2>
+    <p class="note" id="updWhy" data-i18n="updWhy"></p>
+    <div class="alert bad" id="updWarn"><b data-i18n="advWarn">אזהרה.</b> <span data-i18n="updWarnText"></span></div>
+    <label for="updAck" id="updLabel">כדי להציג את דרך העדכון הקלד במדויק: <b>אני מקבל את התנאים</b></label>
+    <input id="updAck" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="updStatus">
+    <div id="updStatus" class="note" role="status" aria-live="polite" data-i18n="updStatus"></div>
+    <div id="updRoute" class="hidden"></div>
+  </section>
+
   <div class="foot">
     <div data-i18n="foot1">הדף עובד כולו בדפדפן. שום נתון לא נשלח לשרת.</div>
     <div data-i18n="foot2">מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.</div>
@@ -118,6 +130,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
       <button class="btn ghost" id="advGo" type="button" disabled aria-disabled="true" data-i18n="advGo">המשך למצב מתקדם</button>
     </div>
   </details>
+  <section class="card" id="shopCard"><p class="note" id="shopNote" data-i18n="shopNote"></p><div id="shopLinks"></div></section>
 </main>
 
 <script src="web/debug-log.js"></script>
