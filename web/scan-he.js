@@ -143,9 +143,42 @@
       },
       speedClass: disp('DriveUnit.REGIO_SPEED_CONFIGURATION'),
       issues: Array.isArray(S.issues) ? S.issues.length : null,
+      issueList: Array.isArray(S.issues) ? S.issues.map(enrichIssue) : [],
+      assistKmh: val('DriveUnit.MAXIMUM_ASSISTANCE_SPEED'),
+      legalKmh: val('DriveUnit.MAXIMUM_LEGAL_BIKE_SPEED'),
       issuesScanned: !!S.issuesScanned,
       serviceSet: ok('RemoteControl.SERVICE_DUE'),
     };
+  }
+
+  const COMP_HE = { DriveUnit: 'יחידת הינע', Battery: 'סוללה', Battery2: 'סוללה שנייה', RemoteControl: 'בקר/צג', HeadUnit: 'צג', ConnectModule: 'ConnectModule', AntiLockBrakeSystem: 'ABS', GearShift: 'החלפת הילוכים' };
+  function enrichIssue(i) {
+    const I = window.Bes3Issues;
+    const info = I && I.lookup ? (I.lookup(i.issueId) || {}) : {};
+    const code = info.code || (I && I.code ? I.code(i.issueId) : Number(i.issueId).toString(16).toUpperCase().padStart(6, '0'));
+    let when = null;
+    try {
+      const t = i.timestamp;
+      const sec = t && typeof t === 'object' ? (t.seconds != null ? Number(t.seconds) : null) : (t != null ? Number(t) : null);
+      if (sec && sec > 1e9) when = new Date(sec * 1000).toLocaleDateString('he-IL');
+    } catch (e) { /* ignore */ }
+    return {
+      component: COMP_HE[i.component] || i.component, code: code, count: i.activationCount, when: when,
+      title: info.title || '', severity: info.severity || '', measures: info.measures || '',
+      url: info.helpUrl || ('https://help.bosch-ebike.com/en/help-center/error/' + code),
+    };
+  }
+  function issueRows(m) {
+    if (!m.issueList || !m.issueList.length) return '';
+    let h = '<div class="note" style="margin-top:12px"><b>קודי תקלה (פרטי התקלה באנגלית, מאתר העזרה של Bosch):</b></div>';
+    m.issueList.forEach(function (x) {
+      h += '<div class="row" style="flex-direction:column;align-items:flex-start;gap:4px">'
+        + '<span class="v" style="direction:ltr;unicode-bidi:plaintext">' + esc(x.code) + ' · ' + esc(x.component) + (x.severity ? ' · ' + esc(x.severity) : '') + '</span>'
+        + (x.title ? '<span class="k" style="direction:ltr;text-align:left">' + esc(x.title) + '</span>' : '<span class="k">אין תיאור מובנה. פתח את הקישור.</span>')
+        + '<span class="k">' + (x.count != null ? 'התרחשויות: ' + esc(String(x.count)) : '') + (x.when ? ' · אחרונה: ' + esc(x.when) : '') + '</span>'
+        + '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" style="direction:ltr">help.bosch-ebike.com/…/' + esc(x.code) + '</a></div>';
+    });
+    return h;
   }
 
   // ---------------------------------------------------------- render
@@ -212,6 +245,8 @@
     h += '<section class="card"><h2>' + ICON.drive + 'יחידת הינע</h2>'
       + row('דגם', m.du.name) + row('קוד מוצר', m.du.code) + row('מספר סידורי', m.du.serial)
       + row('תוכנה', m.du.sw) + row('חומרה', m.du.hw) + row('מחלקת מהירות', m.speedClass)
+      + row('מהירות ניתוק סיוע', m.assistKmh != null ? NF1.format(m.assistKmh) + ' קמ"ש' : null)
+      + row('מהירות חוקית מקסימלית (לפי הגדרה)', m.legalKmh != null ? NF1.format(m.legalKmh) + ' קמ"ש' : null)
       + row('מרחק כולל', m.odoKm != null ? NF1.format(m.odoKm) + ' ק"מ' : null) + '</section>';
 
     h += '<section class="card"><h2>' + ICON.ctl + 'בקר</h2>'
@@ -233,7 +268,7 @@
 
     h += '<section class="card"><h2>' + ICON.warn + 'תקלות ושירות</h2>'
       + rowHtml('תקלות פעילות/שמורות', m.issues == null ? pill('na', 'לא נסרק') : m.issues === 0 ? pill('ok', 'אין') : pill('warn', String(m.issues)))
-      + rowHtml('תזכורת שירות מוגדרת', yn(m.serviceSet)) + '</section>';
+      + rowHtml('תזכורת שירות מוגדרת', yn(m.serviceSet)) + issueRows(m) + '</section>';
 
     h += '<section class="card"><button class="btn sec" id="btnCopy" style="margin:0">העתק סיכום לשליחה</button>'
       + '<button class="btn ghost" id="btnAgain">סרוק שוב</button>'
@@ -260,7 +295,8 @@
       'סוללה: ' + (m.bat.name || '?') + ', טעינה ' + (m.soc != null ? m.soc + '%' : '?') + ', בריאות ' + (m.soh != null ? m.soh + '%' : '?') + ', מחזורים ' + (m.cycles != null ? m.cycles : '?'),
       'Low/High Power Port: ' + (m.ports.low ? (m.ports.low.display || '?') : '?') + ' / ' + (m.ports.high ? (m.ports.high.display || '?') : '?'),
       'תקלות: ' + (m.issues == null ? 'לא נסרק' : m.issues),
-    ];
+      'מחלקת מהירות: ' + (m.speedClass || '?') + ', ניתוק סיוע: ' + (m.assistKmh != null ? m.assistKmh : '?') + ' קמ"ש',
+    ].concat((m.issueList || []).map(function (x) { return 'תקלה ' + x.code + ' (' + x.component + ')' + (x.count != null ? ' x' + x.count : '') + (x.when ? ' ' + x.when : '') + (x.title ? ': ' + x.title : ''); }));
     return lines.join('\n');
   }
   async function copySummary(m) {
