@@ -1,25 +1,33 @@
 name: checks
 
+# Light CI: one Node version, no matrix, no secrets, no caches or artifacts.
+# Runs on pull requests and on pushes to main only, and cancels superseded runs.
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   checks:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        node-version: [20, 24]
+    timeout-minutes: 10
     steps:
       - name: Check out
         uses: actions/checkout@v4
-      - name: Set up Node.js ${{ matrix.node-version }}
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22
       - name: Repository quality gate
         run: node tools/check-all.mjs
       - name: Hardware-free regression suite
         run: node tools/check-workshop-light.mjs
+      - name: Scan page, advanced-mode gate and accessibility tests
+        run: node tools/check-scan-he.mjs
