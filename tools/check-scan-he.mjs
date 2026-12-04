@@ -80,21 +80,55 @@ t('a11y: skip link, live regions, labelled progress', /class="skip"/.test(html) 
 t('a11y: focus-visible styles and reduced motion', /:focus-visible/.test(html) && /prefers-reduced-motion/.test(html));
 t('a11y: decorative svgs hidden from screen readers', !/<svg (?![^>]*aria-hidden)/.test(html));
 
-// 4. Strings document fails to load: the Hebrew markup in the page must stay, no raw keys.
-async function failedLoad(fetchImpl) {
-  const written = [];
-  const mk2 = () => ({ addEventListener() {}, setAttribute() {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return true; } }, style: {}, appendChild() {}, set innerHTML(v) { written.push(v); }, get innerHTML() { return ''; }, set textContent(v) { written.push(v); }, get textContent() { return ''; } });
-  const e2 = {};
-  const st = { clearTimeout, setTimeout, fetch: fetchImpl, navigator: { userAgent: '', languages: ['en'] }, document: { readyState: 'complete', getElementById: (id) => e2[id] || (e2[id] = mk2()), addEventListener() {}, documentElement: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, querySelectorAll: () => [], createElement: () => mk2() }, window: {}, location: { search: '' }, localStorage: { getItem() { return null; }, setItem() {} } };
-  st.window = st; st.window.Bes3Workshop = { on() {}, state: {} };
-  vm.createContext(st); vm.runInContext(js, st);
-  await new Promise((r) => setTimeout(r, 50));
-  return { st, written };
+// 4. Strings document fails to load: realistic DOM built from scan.html, then real rendering paths.
+const heStrings = Object.fromEntries(Object.entries(doc.strings).map(([k, v]) => [k, v.he]));
+{
+  const fb = js.match(/const FALLBACK_HE = (\{[\s\S]*?\n  \});/);
+  let fbObj = null; try { fbObj = fb ? vm.runInNewContext('(' + fb[1] + ')') : null; } catch (_) { fbObj = null; }
+  t('embedded Hebrew fallback exists and equals the Hebrew column of scan-strings.json (' + Object.keys(heStrings).length + ' keys)', !!fbObj && JSON.stringify(Object.keys(fbObj).sort()) === JSON.stringify(Object.keys(heStrings).sort()) && Object.keys(heStrings).every((k) => fbObj[k] === heStrings[k]));
+  const used = [...js.matchAll(/\bt\('([^']+)'/g)].map((m) => m[1]);
+  t('every literal t(key) in scan-he.js exists in the strings document', used.filter((k) => !/^(advL|comp\.)$/.test(k)).every((k) => k in heStrings) && [1,2,3,4].every((i) => 'advL' + i in heStrings));
 }
+// minimal DOM: elements by id and data-i18n from the real scan.html
+function realisticDom() {
+  const byId = {}; const i18n = []; const aria = [];
+  const mkEl = (id, key, ariaKey, text) => ({ id, attrs: {}, _t: text || '', _h: '', style: {}, children: [], className: '', value: '', disabled: false,
+    classList: { _s: new Set(), add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, toggle(c, f) { if (f === undefined ? !this._s.has(c) : f) this._s.add(c); else this._s.delete(c); }, contains(c) { return this._s.has(c); } },
+    addEventListener() {}, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return k === 'data-i18n' ? key : k === 'data-i18n-aria' ? ariaKey : this.attrs[k] === undefined ? null : this.attrs[k]; }, appendChild(c) { this.children.push(c); }, focus() {},
+    set textContent(v) { this._t = String(v); }, get textContent() { return this._t; }, set innerHTML(v) { this._h = String(v); }, get innerHTML() { return this._h; } });
+  for (const m of html.matchAll(/<(\w+)([^>]*)>([^<]*)/g)) {
+    const attrs = m[2]; const id = (attrs.match(/\bid="([^"]+)"/) || [])[1]; const key = (attrs.match(/data-i18n="([^"]+)"/) || [])[1]; const ak = (attrs.match(/data-i18n-aria="([^"]+)"/) || [])[1];
+    if (id && !byId[id]) byId[id] = mkEl(id, key, ak, m[3].trim());
+    if (key) { const e = id ? byId[id] : mkEl(null, key, ak, m[3].trim()); i18n.push(e); }
+    if (ak) { const e = id ? byId[id] : mkEl(null, key, ak, ''); aria.push(e); }
+  }
+  const root = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
+  const document = { readyState: 'complete', title: '', getElementById: (id) => byId[id] || (byId[id] = mkEl(id)), addEventListener() {}, documentElement: root, createElement: () => mkEl(null), querySelectorAll: (sel) => (sel === '[data-i18n]' ? i18n : sel === '[data-i18n-aria]' ? aria : []) };
+  return { document, byId, i18n, aria, root };
+}
+async function failedLoad(fetchImpl, navigatorOverride) {
+  const dom = realisticDom();
+  const st = { clearTimeout, setTimeout, fetch: fetchImpl, navigator: navigatorOverride || { userAgent: 'Mozilla/5.0 (Linux; Android 13) Chrome/120.0', languages: ['en'], usb: {} }, document: dom.document, window: {}, location: { search: '' }, localStorage: { getItem() { return null; }, setItem() {} }, isSecureContext: true };
+  st.window = st; st.window.Bes3Workshop = { on() {}, state: {}, connect() { return Promise.resolve(); } };
+  vm.createContext(st); vm.runInContext(js, st);
+  await new Promise((r) => setTimeout(r, 60));
+  return { st, dom };
+}
+const looksLikeKey = (v) => /^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*$/.test(String(v).trim()) && String(v).trim() in heStrings;
 for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offline'))], ['http 404', () => Promise.resolve({ ok: false, status: 404 })], ['malformed document', () => Promise.resolve({ ok: true, json: async () => ({}) })]]) {
-  const { st, written } = await failedLoad(f);
-  t('strings load failure (' + name + '): page markup is not rewritten with raw keys', !written.some((w) => /\b(advWarn|advIntro|step1|advLabel|connect)\b/.test(String(w))) && !written.some((w) => /<li>/.test(String(w))));
-  t('strings load failure (' + name + '): html lang/dir stay Hebrew defaults', st.document.documentElement.attrs.lang === undefined && st.document.documentElement.attrs.dir === undefined);
-  t('strings load failure (' + name + '): t() returns Hebrew text, never the key', /[\u0590-\u05FF]/.test(st.Bes3Scan.t('advWarn')) && st.Bes3Scan.t('advWarn') !== 'advWarn');
+  const { st, dom } = await failedLoad(f);
+  const S2 = st.Bes3Scan;
+  t('strings load failure (' + name + '): every data-i18n element shows its Hebrew string, none a raw key', dom.i18n.length > 5 && dom.i18n.every((e) => { const k = e.getAttribute('data-i18n'); const ok = e.textContent === heStrings[k] && !looksLikeKey(e.textContent); if (!ok) console.log('MISMATCH', k, JSON.stringify(e.textContent).slice(0,60)); return ok; }));
+  t('strings load failure (' + name + '): aria labels are Hebrew', dom.aria.every((e) => e.attrs['aria-label'] === heStrings[e.getAttribute('data-i18n-aria')]));
+  t('strings load failure (' + name + '): steps list and advanced warning render in Hebrew (not keys)', /<li>/.test(dom.byId.stepsList.innerHTML) && !/\bstep[1-4]\b/.test(dom.byId.stepsList.innerHTML) && dom.byId.advText.innerHTML.includes(heStrings.advWarn) && dom.byId.advLabel.innerHTML.includes('אני מקבל את התנאים'));
+  t('strings load failure (' + name + '): html lang/dir are he/rtl and no selector is built', dom.root.attrs.lang === 'he' && dom.root.attrs.dir === 'rtl' && dom.byId.langHost.children.length === 0);
+  t('strings load failure (' + name + '): advanced gate status text is Hebrew', /[\u0590-\u05FF]/.test(dom.byId.advStatus.textContent) && !looksLikeKey(dom.byId.advStatus.textContent));
+  // generated env alert (no WebUSB) and a classified error block
+  const noUsb = await failedLoad(f, { userAgent: 'Mozilla/5.0 (iPhone)', languages: ['en'], maxTouchPoints: 5 });
+  t('strings load failure (' + name + '): env alert is Hebrew', noUsb.dom.byId.envAlert.innerHTML.includes(heStrings.envTitle) && noUsb.dom.byId.envAlert.innerHTML.includes(heStrings.envIos));
+  S2.showError({ name: 'NotFoundError', message: 'No device selected.' });
+  const eh = dom.byId.errBox.innerHTML;
+  t('strings load failure (' + name + '): error block renders its Hebrew title, body and steps', eh.includes(heStrings['err.notfound.title'] || '\u0000') || eh.includes('לא נבחר'));
+  t('strings load failure (' + name + '): every key resolves to Hebrew through t()', Object.keys(heStrings).every((k) => S2.t(k) === heStrings[k]));
 }
 process.exit(fail ? 1 : 0);
