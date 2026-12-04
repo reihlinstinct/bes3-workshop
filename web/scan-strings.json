@@ -1245,20 +1245,20 @@
    "fr": "Mises à jour"
   },
   "updWhy": {
-   "he": "הדף הזה לא מעדכן קושחה בעצמו. עדכון שנקטע באמצע (ניתוק, סוללה נמוכה) עלול להפוך יחידה ללבנה, ולכן הדרך הרשמית של היצרן בטוחה יותר. מה שהדף כן עושה: מציג את גרסאות התוכנה שנקראו מהאופניים ומפנה לדרך הזאת.",
-   "en": "This page does not update firmware itself. An update interrupted halfway (disconnect, low battery) can leave a unit unusable, so the manufacturer's official route is the safer one. What it does: show the software versions read from the bike and point to that route.",
-   "ar": "هذه الصفحة لا تحدّث البرنامج الثابت بنفسها. قد يؤدي تحديث ينقطع في منتصفه (انقطاع الاتصال، بطارية منخفضة) إلى تعطّل الوحدة، لذا فمسار المصنّع الرسمي أكثر أمانًا. ما تفعله الصفحة: تعرض إصدارات البرنامج المقروءة من الدراجة وتحيل إلى هذا المسار.",
-   "ru": "Эта страница сама не обновляет прошивку. Прерванное обновление (обрыв связи, низкий заряд) может вывести блок из строя, поэтому официальный путь производителя безопаснее. Что она делает: показывает версии ПО, считанные с велосипеда, и ведёт на этот путь.",
-   "am": "ይህ ገጽ ፈርምዌርን በራሱ አያዘምንም። በመሃል የተቋረጠ ማዘመኛ (ግንኙነት መቋረጥ፣ ዝቅተኛ ባትሪ) ክፍሉን ሊያበላሸው ይችላል፣ ስለዚህ የአምራቹ ኦፊሴላዊ መንገድ የተሻለ ደህንነት አለው። ገጹ የሚያደርገው ከብስክሌቱ የተነበቡ የሶፍትዌር ስሪቶችን ማሳየትና ወደዚህ መንገድ ማመልከት ነው።",
-   "fr": "Cette page ne met pas à jour le micrologiciel elle-même. Une mise à jour interrompue (déconnexion, batterie faible) peut rendre une unité inutilisable ; la voie officielle du fabricant est donc plus sûre. Ce que fait la page : afficher les versions logicielles lues sur le vélo et renvoyer vers cette voie."
+   "he": "הדף הזה לא מעדכן קושחה בעצמו. השתמשו בדרך הרשמית של היצרן, כי זו הדרך הנתמכת לעדכון. מה שהדף כן עושה: מציג את גרסאות התוכנה שנקראו מהאופניים ומפנה לדרך הזאת.",
+   "en": "This page does not update firmware itself. Use the manufacturer's official route, since that is the supported way to update. What this page does: show the software versions read from the bike and point to that route.",
+   "ar": "هذه الصفحة لا تحدّث البرنامج الثابت بنفسها. استخدم مسار المصنّع الرسمي، فهو الطريقة المدعومة للتحديث. ما تفعله الصفحة: تعرض إصدارات البرنامج المقروءة من الدراجة وتوجّه إلى هذا المسار.",
+   "ru": "Эта страница сама не обновляет прошивку. Используйте официальный путь производителя: это поддерживаемый способ обновления. Что она делает: показывает версии ПО, считанные с велосипеда, и указывает на этот путь.",
+   "am": "ይህ ገጽ ፈርምዌርን በራሱ አያዘምንም። የአምራቹን ኦፊሴላዊ መንገድ ይጠቀሙ፣ ምክንያቱም የሚደገፈው የማዘመኛ መንገድ እሱ ነው። ገጹ የሚያደርገው ከብስክሌቱ የተነበቡ የሶፍትዌር ስሪቶችን ማሳየትና ወደዚያ መንገድ መምራት ነው።",
+   "fr": "Cette page ne met pas à jour le micrologiciel elle-même. Utilisez la voie officielle du fabricant, c'est la méthode de mise à jour prise en charge. Ce que fait la page : afficher les versions logicielles lues sur le vélo et renvoyer vers cette voie."
   },
   "updWarnText": {
-   "he": "כתיבה או עדכון קושחה דרך בלוטות' באמצעות הדף הזה לא נבדקו. דף הסריקה רק קורא ומציג גרסאות, ולא מעדכן דבר. לעדכון השתמשו באפליקציה או בכלי הרשמי של היצרן, או בחנות. המצב המתקדם הנפרד ניסיוני ולא רשמי.",
-   "en": "Writing or updating firmware over Bluetooth through this page has not been tested. This scan page only reads and shows versions, and does not update anything. To update, use the manufacturer's official app or tool, or a shop. The separate advanced mode is experimental and unofficial.",
-   "ar": "لم يتم اختبار كتابة البرنامج الثابت أو تحديثه عبر البلوتوث من خلال هذه الصفحة. صفحة الفحص هذه تقرأ وتعرض الإصدارات فقط ولا تحدّث أي شيء. للتحديث استخدم تطبيق المصنّع أو أداته الرسمية أو متجرًا. الوضع المتقدم المنفصل تجريبي وغير رسمي.",
-   "ru": "Запись и обновление прошивки по Bluetooth через эту страницу не проверялись. Страница сканирования только читает и показывает версии, ничего не обновляет. Для обновления используйте официальное приложение или инструмент производителя либо мастерскую. Отдельный расширенный режим экспериментальный и неофициальный.",
-   "am": "በዚህ ገጽ በኩል በብሉቱዝ ፈርምዌርን መጻፍ ወይም ማዘመን አልተፈተነም። ይህ የቅኝት ገጽ ስሪቶችን ብቻ ያነባል ያሳያል፣ ምንም አያዘምንም። ለማዘመን የአምራቹን ኦፊሴላዊ መተግበሪያ ወይም መሣሪያ ወይም ሱቅ ይጠቀሙ። የተለየው የላቀ ሁነታ የሙከራና ኦፊሴላዊ ያልሆነ ነው።",
-   "fr": "L'écriture ou la mise à jour du micrologiciel en Bluetooth via cette page n'a pas été testée. Cette page de scan se contente de lire et d'afficher les versions, et ne met rien à jour. Pour mettre à jour, utilisez l'application ou l'outil officiel du fabricant, ou un magasin. Le mode avancé distinct est expérimental et non officiel."
+   "he": "דף הסריקה הזה רק קורא ומציג גרסאות, ואין בו שום פעולת כתיבה או עדכון. המצב המתקדם הוא כלי נפרד, ניסיוני ולא רשמי, וכתיבה או עדכון קושחה דרך בלוטות' בו לא נבדקו. לעדכון השתמשו באפליקציה או בכלי הרשמי של היצרן, או בחנות.",
+   "en": "This scan page only reads and shows versions. It has no way to write or update anything. The separate advanced mode is a different tool, experimental and unofficial, and writing or updating firmware over Bluetooth with it has not been tested. To update, use the manufacturer's official app or tool, or a shop.",
+   "ar": "صفحة الفحص هذه تقرأ وتعرض الإصدارات فقط، وليس فيها أي وظيفة كتابة أو تحديث. الوضع المتقدم أداة منفصلة، تجريبية وغير رسمية، ولم يتم اختبار كتابة البرنامج الثابت أو تحديثه عبر البلوتوث بواسطته. للتحديث استخدم تطبيق المصنّع أو أداته الرسمية أو متجرًا.",
+   "ru": "Эта страница сканирования только читает и показывает версии. Записи и обновления в ней нет. Отдельный расширенный режим это другой инструмент, экспериментальный и неофициальный, и запись или обновление прошивки по Bluetooth с его помощью не проверялись. Для обновления используйте официальное приложение или инструмент производителя либо мастерскую.",
+   "am": "ይህ የቅኝት ገጽ ስሪቶችን ብቻ ያነባል ያሳያል። ምንም የመጻፍ ወይም የማዘመን ተግባር የለውም። የተለየው የላቀ ሁነታ ሌላ መሣሪያ ነው፣ ሙከራዊና ኦፊሴላዊ ያልሆነ፣ በእሱ በብሉቱዝ ፈርምዌርን መጻፍ ወይም ማዘመን አልተፈተነም። ለማዘመን የአምራቹን ኦፊሴላዊ መተግበሪያ ወይም መሣሪያ ወይም ሱቅ ይጠቀሙ።",
+   "fr": "Cette page de scan se contente de lire et d'afficher les versions. Elle n'a aucune fonction d'écriture ni de mise à jour. Le mode avancé distinct est un autre outil, expérimental et non officiel, et l'écriture ou la mise à jour du micrologiciel en Bluetooth avec lui n'a pas été testée. Pour mettre à jour, utilisez l'application ou l'outil officiel du fabricant, ou un magasin."
   },
   "updLabel": {
    "he": "כדי להציג את דרך העדכון הקלד במדויק: [[b]]אני מקבל את התנאים[[/b]]",
@@ -1325,20 +1325,20 @@
    "fr": "Bosch : service chez un revendeur agréé"
   },
   "updShimano": {
-   "he": "Shimano (למשל V2 עם DU-E5000): עדכון קושחה בכלי E-TUBE PROJECT הרשמי. הדף הזה לא מזהה או קורא מנוע Shimano.",
-   "en": "Shimano (for example V2 with DU-E5000): firmware updates with the official E-TUBE PROJECT. This page does not identify or read a Shimano motor.",
-   "ar": "Shimano (مثل V2 مع DU-E5000): تحديث البرنامج الثابت عبر E-TUBE PROJECT الرسمي. هذه الصفحة لا تتعرف على محرك Shimano ولا تقرأه.",
-   "ru": "Shimano (например V2 с DU-E5000): обновление прошивки в официальном E-TUBE PROJECT. Эта страница не определяет и не читает мотор Shimano.",
-   "am": "Shimano (ለምሳሌ V2 ከ DU-E5000 ጋር)፦ ፈርምዌርን በኦፊሴላዊው E-TUBE PROJECT ያዘምኑ። ይህ ገጽ የ Shimano ሞተርን አይለይም አያነብምም።",
-   "fr": "Shimano (par exemple V2 avec DU-E5000) : mise à jour du micrologiciel avec E-TUBE PROJECT officiel. Cette page n'identifie ni ne lit un moteur Shimano."
+   "he": "Shimano (למשל DU-E5000): עדכון קושחה בכלי E-TUBE PROJECT הרשמי. הדף הזה לא מזהה או קורא מנוע Shimano.",
+   "en": "Shimano (for example DU-E5000): firmware updates with the official E-TUBE PROJECT. This page does not identify or read a Shimano motor.",
+   "ar": "Shimano (مثل DU-E5000): تحديث البرنامج الثابت عبر E-TUBE PROJECT الرسمي. هذه الصفحة لا تتعرف على محرك Shimano ولا تقرأه.",
+   "ru": "Shimano (например DU-E5000): обновление прошивки в официальном E-TUBE PROJECT. Эта страница не определяет и не читает мотор Shimano.",
+   "am": "Shimano (ለምሳሌ DU-E5000 ጋር)፦ ፈርምዌርን በኦፊሴላዊው E-TUBE PROJECT ያዘምኑ። ይህ ገጽ የ Shimano ሞተርን አይለይም አያነብምም።",
+   "fr": "Shimano (par exemple DU-E5000) : mise à jour du micrologiciel avec E-TUBE PROJECT officiel. Cette page n'identifie ni ne lit un moteur Shimano."
   },
   "shopNote": {
-   "he": "חנות פדלים בתלפיות (יד חרוצים 16, אזור תעשייה תלפיות, ירושלים, טלפון 02-6729904). בעל החנות אמר ישירות לבעל האתר שהם מוכרים ומטפלים בפנסים. זה דיווח מפיו, ולא אימתנו אותו באתר החנות או של Bosch. לא אימתנו שהחנות היא נקודת שירות מורשית של Bosch, ולא מצאנו את הפנס בקטלוג המקוון שלה. התקשרו וודאו לפני שמגיעים.",
-   "en": "The Pedalim shop in Talpiot (Yad Harutzim 16, Talpiot industrial area, Jerusalem, phone 02-6729904). The shop owner told the site owner directly that they sell and handle the lights. This is his report, not checked on the shop's site or Bosch's. We did not verify that the shop is an authorised Bosch service point, and we did not find the light in its online catalogue. Call and confirm before you go.",
-   "ar": "متجر Pedalim في تلبيوت (Yad Harutzim 16، المنطقة الصناعية تلبيوت، القدس، هاتف 02-6729904). قال صاحب المتجر مباشرة لصاحب الموقع إنهم يبيعون المصابيح ويتولون تركيبها. هذا ما أفاد به، ولم نتحقق منه في موقع المتجر أو موقع Bosch. لم نتحقق من أن المتجر نقطة خدمة معتمدة من Bosch، ولم نجد المصباح في كتالوجه الإلكتروني. اتصل وتأكد قبل الذهاب.",
-   "ru": "Магазин Pedalim в Тальпиоте (Yad Harutzim 16, промзона Тальпиот, Иерусалим, тел. 02-6729904). Владелец магазина лично сказал владельцу сайта, что они продают фары и занимаются ими. Это его слова, на сайте магазина и на сайте Bosch они не проверены. Мы не подтвердили, что магазин является авторизованным сервисом Bosch, и не нашли фару в его онлайн-каталоге. Позвоните и уточните заранее.",
-   "am": "በታልፒዮት የሚገኘው የ Pedalim ሱቅ (Yad Harutzim 16፣ የታልፒዮት ኢንዱስትሪ ቀጠና፣ ኢየሩሳሌም፣ ስልክ 02-6729904)። የሱቁ ባለቤት መብራቶቹን እንደሚሸጡና እንደሚይዙ ለድረ-ገጹ ባለቤት በቀጥታ ነግሯል። ይህ የእሱ ሪፖርት ነው፣ በሱቁም ሆነ በ Bosch ድረ-ገጽ አልተረጋገጠም። ሱቁ የተፈቀደ የ Bosch አገልግሎት ነጥብ መሆኑን አላረጋገጥንም፣ መብራቱንም በመስመር ላይ ካታሎጉ አላገኘንም። ከመሄድዎ በፊት ደውለው ያረጋግጡ።",
-   "fr": "Le magasin Pedalim à Talpiot (Yad Harutzim 16, zone industrielle de Talpiot, Jérusalem, tél. 02-6729904). Le propriétaire du magasin a dit directement au propriétaire du site qu'ils vendent et gèrent les éclairages. C'est son témoignage, non vérifié sur le site du magasin ni sur celui de Bosch. Nous n'avons pas vérifié que le magasin est un point de service agréé Bosch, et nous n'avons pas trouvé l'éclairage dans son catalogue en ligne. Appelez pour confirmer avant d'y aller."
+   "he": "חנות פדלים בתלפיות (יד חרוצים 16, אזור תעשייה תלפיות, ירושלים, טלפון 02-6729904). בעל החנות אמר ישירות לבעל האתר שהם מוכרים ומטפלים בפנסים. זה דיווח מפיו, ולא אימתנו אותו באתר החנות או של Bosch. לא אימתנו שהחנות היא נקודת שירות מורשית של Bosch. התקשרו וודאו לפני שמגיעים.",
+   "en": "The Pedalim shop in Talpiot (Yad Harutzim 16, Talpiot industrial area, Jerusalem, phone 02-6729904). The shop owner told the site owner directly that they sell and handle the lights. This is his report, not checked on the shop's site or Bosch's. We did not verify that the shop is an authorised Bosch service point. Call and confirm before you go.",
+   "ar": "متجر Pedalim في تلبيوت (Yad Harutzim 16، المنطقة الصناعية تلبيوت، القدس، هاتف 02-6729904). قال صاحب المتجر مباشرة لصاحب الموقع إنهم يبيعون المصابيح ويتولون تركيبها. هذا ما أفاد به، ولم نتحقق منه في موقع المتجر أو موقع Bosch. لم نتحقق من أن المتجر نقطة خدمة معتمدة من Bosch. اتصل وتأكد قبل الذهاب.",
+   "ru": "Магазин Pedalim в Тальпиоте (Yad Harutzim 16, промзона Тальпиот, Иерусалим, тел. 02-6729904). Владелец магазина лично сказал владельцу сайта, что они продают фары и занимаются ими. Это его слова, на сайте магазина и на сайте Bosch они не проверены. Мы не подтвердили, что магазин является авторизованным сервисом Bosch. Позвоните и уточните заранее.",
+   "am": "በታልፒዮት የሚገኘው የ Pedalim ሱቅ (Yad Harutzim 16፣ የታልፒዮት ኢንዱስትሪ ቀጠና፣ ኢየሩሳሌም፣ ስልክ 02-6729904)። የሱቁ ባለቤት መብራቶቹን እንደሚሸጡና እንደሚይዙ ለድረ-ገጹ ባለቤት በቀጥታ ነግሯል። ይህ የእሱ ሪፖርት ነው፣ በሱቁም ሆነ በ Bosch ድረ-ገጽ አልተረጋገጠም። ሱቁ የተፈቀደ የ Bosch አገልግሎት ነጥብ መሆኑን አላረጋገጥንም። ከመሄድዎ በፊት ደውለው ያረጋግጡ።",
+   "fr": "Le magasin Pedalim à Talpiot (Yad Harutzim 16, zone industrielle de Talpiot, Jérusalem, tél. 02-6729904). Le propriétaire du magasin a dit directement au propriétaire du site qu'ils vendent et gèrent les éclairages. C'est son témoignage, non vérifié sur le site du magasin ni sur celui de Bosch. Nous n'avons pas vérifié que le magasin est un point de service agréé Bosch. Appelez pour confirmer avant d'y aller."
   },
   "shopLink": {
    "he": "האתר של פדלים",

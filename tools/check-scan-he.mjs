@@ -140,6 +140,13 @@ for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offl
 // 5. Update route and shop note (read-only; official links only)
 t('update card has a typed-acceptance field and a hidden route container', /id="updAck"/.test(html) && /id="updRoute" class="hidden"/.test(html));
 t('Bluetooth warning says it was not tested (all languages)', codes.every((c) => /not been tested|לא נבדק|لم يتم اختبار|не проверялось|не проверялись|አልተፈተነም|n'a pas été testée/.test(doc.strings.updWarnText[c])));
+const perLang = (re) => codes.every((c) => re[c].test(doc.strings.updWarnText[c]));
+t('Bluetooth warning says the scan page only reads and cannot write or update (all languages)', perLang({ he: /רק קורא/, en: /only reads/, ar: /تقرأ وتعرض الإصدارات فقط/, ru: /только читает/, am: /ብቻ ያነባል/, fr: /se contente de lire/ }));
+t('Bluetooth warning names the advanced mode as a separate, experimental, unofficial tool (all languages)', perLang({ he: /נפרד, ניסיוני ולא רשמי/, en: /different tool, experimental and unofficial/, ar: /منفصلة، تجريبية وغير رسمية/, ru: /другой инструмент, экспериментальный и неофициальный/, am: /ሙከራዊና ኦፊሴላዊ ያልሆነ/, fr: /autre outil, expérimental et non officiel/ }));
+t('Bluetooth warning says the advanced mode firmware route was not tested (all languages)', perLang({ he: /בו לא נבדקו/, en: /with it has not been tested/, ar: /ولم يتم اختبار.*بواسطته/, ru: /с его помощью не проверялись/, am: /በእሱ.*አልተፈተነም/, fr: /avec lui n'a pas été testée/ }));
+t('update explanation makes no unsourced claim that an interrupted update can brick a unit (all languages)', codes.every((c) => !/unusable|ללבנה|תעטל|تعطّل|تعطل|из строя|ያበላሸው|inutilisable|brick/i.test(doc.strings.updWhy[c])));
+t('shop note makes no online-catalogue claim (all languages)', codes.every((c) => !/catalogue|catalog|קטלוג|كتالوج|каталог|ካታሎግ|ካታሎጉ|catalogue en ligne/i.test(doc.strings.shopNote[c])));
+t('Shimano line does not associate a motor with "V2" (all languages, fallback too)', codes.every((c) => !/V2/.test(doc.strings.updShimano[c])) && !/updShimano": "[^"]*V2/.test(js));
 t('update route only links to official hosts', [...js.matchAll(/'(https:\/\/[^']+)'/g)].map((m) => new URL(m[1]).hostname).every((h) => ['help.bosch-ebike.com', 'www.bosch-ebike.com', 'bike.shimano.com', 'www.pedalim.co.il'].includes(h)));
 t('shop note does not claim official Bosch service status', codes.every((c) => !/^.*(is an official|רשמית מטעם)/i.test(doc.strings.shopNote[c])));
 {
