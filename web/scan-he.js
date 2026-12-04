@@ -166,7 +166,22 @@
     "advL4": "גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.",
     "langLabel": "שפה",
     "langChanged": "השפה שונתה: {name}",
-    "draftNote": ""
+    "draftNote": "",
+    "updH": "עדכונים",
+    "updWhy": "הדף הזה לא מעדכן קושחה בעצמו. אין לנו פרוטוקול עדכון מתועד ובטוח, ועדכון שנקטע באמצע (ניתוק, סוללה נמוכה) עלול להפוך יחידה ללבנה. מה שהדף כן עושה: מציג את גרסאות התוכנה שנקראו מהאופניים ומפנה לדרך העדכון הרשמית של היצרן.",
+    "updWarnText": "שימוש בבלוטות' (ובכל חיבור אלחוטי לאופניים) דרך האתר הזה לא נבדק. הדף לא נבדק על האופניים שלך, והחיבור עלול לא לעבוד או להתנתק באמצע. אל תבצע עדכון או שינוי דרך האתר. עדכנו רק דרך האפליקציה או הכלי הרשמי של היצרן, או אצל חנות.",
+    "updLabel": "כדי להציג את דרך העדכון הקלד במדויק: [[b]]אני מקבל את התנאים[[/b]]",
+    "updStatus": "דרך העדכון מוסתרת עד להקלדת הנוסח המדויק.",
+    "updVersions": "גרסאות שנקראו מהאופניים בסריקה האחרונה",
+    "updNoScan": "עוד לא בוצעה סריקה, ולכן אין גרסאות להציג. סרקו קודם.",
+    "updRouteHead": "דרך העדכון הרשמית",
+    "updBoschOta": "Bosch: עדכון דרך האפליקציה eBike Flow (Bosch, מערכת Smart System)",
+    "updBoschVer": "Bosch: הגרסאות העדכניות לכל רכיב",
+    "updBoschDealer": "Bosch: שירות אצל חנות מורשית",
+    "updShimano": "Shimano (למשל V2 עם DU-E5000): עדכון קושחה בכלי E-TUBE PROJECT הרשמי. הדף הזה לא מזהה או קורא מנוע Shimano.",
+    "shopNote": "חנות פדלים בתלפיות (יד חרוצים 16, אזור תעשייה תלפיות, ירושלים, טלפון 02-6729904) מוכרת באתר שלה את Polygon Kalosi V3 עם מנוע Bosch, וכן חלקי חילוף ואביזרים של Bosch. לא הצלחנו לאמת באתר שלה או באתר Bosch שהיא מרכז שירות מורשה של Bosch, ולא מצאנו אצלה פנס שמתחבר למערכת של Bosch. שאלו אותם לפני שמגיעים.",
+    "shopLink": "האתר של פדלים",
+    "shopLinkV3": "עמוד ה־Kalosi V3 אצל פדלים"
   };
   let DOC = { default: 'he', languages: { he: { name: 'עברית', label: 'HE', lang: 'he', dir: 'rtl', locale: 'he-IL', draft: false } }, strings: Object.fromEntries(Object.entries(FALLBACK_HE).map(([k, v]) => [k, { he: v }])) };
   let lang = 'he';
@@ -215,6 +230,7 @@
     const lb = $('langLabelTxt'); if (lb) lb.textContent = t('langLabel');
     if (!connecting) { const b = $('btnConnect'); if (b) b.textContent = t('connect'); }
     advStatusRefresh();
+    updateRender(); shopRender();
     if (envState) showEnv(envState);
     if (lastErr) showError(lastErr);
     const res = $('results');
@@ -480,6 +496,7 @@
       + '<p class="note">' + esc(t('scanTime')) + esc(fmtDateTime(m.readAt)) + '</p></section>';
 
     $('results').innerHTML = h;
+    updateRender();
     $('results').classList.remove('hidden');
     $('btnCopy').onclick = () => copySummary(m);
     $('btnAgain').onclick = () => doConnect();
@@ -606,6 +623,45 @@
     go.addEventListener('click', () => { if (advPhraseOk(inp.value)) location.assign('index.html?full=1'); });
   }
 
+
+  // ---------------------------------------------------------- updates (read-only: shows versions and official routes, never writes)
+  const UPDATE_LINKS = [
+    ['updBoschOta', 'https://help.bosch-ebike.com/en/help-center/asset-asf-00640'],
+    ['updBoschVer', 'https://www.bosch-ebike.com/en/service/software-update'],
+    ['updBoschDealer', 'https://www.bosch-ebike.com/en/service/dealer-service'],
+  ];
+  const SHIMANO_FW_URL = 'https://bike.shimano.com/en-US/e-tube/project/firmware.html';
+  const SHOP_URL = 'https://www.pedalim.co.il/';
+  const SHOP_V3_URL = 'https://www.pedalim.co.il/polygon-kalosi-v3';
+  const extLink = (url, text) => '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="direction:ltr;unicode-bidi:plaintext">' + esc(text) + '</a>';
+  function updateRender() {
+    const box = $('updRoute'), inp = $('updAck');
+    if (!box || !inp) return;
+    const lb = $('updLabel'); if (lb) lb.innerHTML = rich('updLabel');
+    const ok = advPhraseOk(inp.value);
+    const st = $('updStatus'); if (st) st.textContent = ok ? t('advStatusOn') : t('updStatus');
+    if (!ok) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    let versions = '';
+    try {
+      const has = W.state && W.state.values && Object.values(W.state.values).some((v) => v && v.status === 'ok');
+      if (has) { const m = model(); versions = row(t('duH'), m.du.sw) + row(t('rcH'), m.rc.sw) + row(t('batH'), m.bat.sw); }
+    } catch (_) { versions = ''; }
+    let h = '<h3>' + esc(t('updVersions')) + '</h3>' + (versions || '<p class="note">' + esc(t('updNoScan')) + '</p>');
+    h += '<h3>' + esc(t('updRouteHead')) + '</h3><ul>'
+      + UPDATE_LINKS.map((l) => '<li>' + extLink(l[1], t(l[0])) + '</li>').join('')
+      + '<li>' + esc(t('updShimano')) + ' ' + extLink(SHIMANO_FW_URL, 'bike.shimano.com') + '</li></ul>';
+    box.innerHTML = h;
+    box.classList.remove('hidden');
+  }
+  function shopRender() {
+    const el = $('shopLinks'); if (!el) return;
+    el.innerHTML = '<ul><li>' + extLink(SHOP_URL, t('shopLink')) + '</li><li>' + extLink(SHOP_V3_URL, t('shopLinkV3')) + '</li></ul>';
+  }
+  function initUpdate() {
+    const inp = $('updAck'); if (!inp) return;
+    inp.addEventListener('input', updateRender);
+  }
+
   function setStrings(doc) { DOC = doc; lang = storedLang() || browserLang() || DOC.default; }
   async function init() {
     await loadStrings();
@@ -617,6 +673,7 @@
     $('btnConnect').addEventListener('click', doConnect);
     $('btnDemo').addEventListener('click', doDemo);
     initAdvancedGate();
+    initUpdate();
     if (/[?&]demo=1/.test(location.search)) doDemo();
   }
   window.Bes3Scan = { showEnv, showError, getEnvState: () => envState, advPhraseOk, classifyError, envCheck, summaryText, model, render, t, setStrings, setLang, getLang: () => lang, langCodes, loadDoc: () => DOC };
