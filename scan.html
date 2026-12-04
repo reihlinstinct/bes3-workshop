@@ -63,7 +63,7 @@ code{direction:ltr;unicode-bidi:embed;background:var(--nabg);padding:1px 6px;bor
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;border:2px solid var(--acc);z-index:10}
 .skip:focus{top:8px}
-.adv .ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.advlang{display:flex;gap:8px;margin:0 0 8px}.advlang .btn{min-height:44px;margin-top:0;padding:6px 10px;font-size:.95rem}.advlang .btn[aria-pressed="true"]{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -97,22 +97,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
     <div>מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.</div>
   </div>
   <details class="adv" id="advGate">
-    <summary>אפשרויות מתקדמות / Advanced options</summary>
-    <div class="advbody" role="group" aria-labelledby="advTitle">
-      <p id="advTitle"><b>אזהרה.</b> המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.</p>
-      <ul>
-        <li>כתיבה לא נכונה עלולה לפגוע במערכת ההנעה או בבקר, ואין ביטול אוטומטי. ייתכן שיידרש תיקון אצל יבואן או Bosch.</li>
-        <li>שינוי הגדרות עלול לבטל את האחריות של היצרן או של היבואן.</li>
-        <li>בישראל נוהל משרד התחבורה ה־02־2019 קובע הספק מרבי של 250 וואט וניתוק הסיוע מעל 25 קמ"ש. שינוי מהירות, הספק או הגדרות תאורה עלול להוציא את האופניים מהכללים האלה. הרכיבה עליהם אז באחריותך המשפטית בלבד.</li>
-        <li>גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.</li>
-      </ul>
-      <div lang="en" dir="ltr" class="ltr">
-        <p><b>Warning.</b> Advanced mode (English) can send write commands to the bike's motor. It is experimental, unofficial and not affiliated with Bosch. This scan page stays read-only. A wrong write can damage the drive unit or controller with no automatic undo, and can void the manufacturer or importer warranty. Israeli Transport Ministry procedure H-02-2019 sets a 250 W maximum and assist cut-off above 25 km/h; changing speed, power or light settings can take the bike outside those rules, and riding it is then your sole legal responsibility. Each write in advanced mode needs a separate confirmation.</p>
+    <summary id="advSummary">אפשרויות מתקדמות</summary>
+    <div class="advbody" id="advBody" lang="he" dir="rtl" role="group" aria-labelledby="advTitle">
+      <div class="advlang" role="group" aria-label="שפה / Language">
+        <button type="button" class="btn ghost advlangbtn" id="advLangHe" data-lang="he" lang="he" aria-pressed="true">עברית</button>
+        <button type="button" class="btn ghost advlangbtn" id="advLangEn" data-lang="en" lang="en" aria-pressed="false">English</button>
       </div>
-      <label for="advAck">כדי להמשיך הקלד במדויק: <b>אני אחראי לבדי</b><br><span lang="en" dir="ltr" class="ltr" style="display:block">or type exactly: <b>I agree that this is on my sole responsibility</b></span></label>
+      <div id="advText">
+        <p id="advTitle"><b>אזהרה.</b> המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.</p>
+        <ul>
+          <li>כתיבה לא נכונה עלולה לפגוע במערכת ההנעה או בבקר, ואין ביטול אוטומטי. ייתכן שיידרש תיקון אצל יבואן או Bosch.</li>
+          <li>שינוי הגדרות עלול לבטל את האחריות של היצרן או של היבואן.</li>
+          <li>בישראל נוהל משרד התחבורה ה־02־2019 קובע הספק מרבי של 250 וואט וניתוק הסיוע מעל 25 קמ"ש. שינוי מהירות, הספק או הגדרות תאורה עלול להוציא את האופניים מהכללים האלה. הרכיבה עליהם אז באחריותך המשפטית בלבד.</li>
+          <li>גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.</li>
+        </ul>
+      </div>
+      <label for="advAck" id="advLabel">כדי להמשיך הקלד במדויק: <b>אני מקבל את התנאים</b></label>
       <input id="advAck" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="advStatus">
-      <div id="advStatus" class="note" role="status" aria-live="polite">הכפתור מושבת עד להקלדת הנוסח המדויק. / The button stays disabled until the exact text is typed.</div>
-      <button class="btn ghost" id="advGo" type="button" disabled aria-disabled="true">המשך למצב מתקדם / Continue to advanced mode</button>
+      <div id="advStatus" class="note" role="status" aria-live="polite">הכפתור מושבת עד להקלדת הנוסח המדויק.</div>
+      <button class="btn ghost" id="advGo" type="button" disabled aria-disabled="true">המשך למצב מתקדם</button>
     </div>
   </details>
 </main>
