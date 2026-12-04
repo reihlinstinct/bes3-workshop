@@ -33,4 +33,14 @@ t('Firefox blocked', !env('Mozilla/5.0 (Android 14; Mobile; rv:130.0) Gecko/130.
 t('Android Chrome with usb ok', env('Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/130.0.0.0 Mobile Safari/537.36', true).usable);
 t('Android Chrome without usb blocked', !env('Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/130.0.0.0 Mobile Safari/537.36', false).usable);
 t('insecure context blocked', !env('Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/130.0.0.0 Mobile Safari/537.36', true, false).usable);
+// 3. Advanced-mode gate: no direct link to the writing page, exact typed phrase required.
+t('scan.html has no direct link to index.html', !/href="index\.html/.test(html) && !/workshop\.html/.test(html));
+t('advanced gate has typed input and disabled button', /id="advAck"/.test(html) && /id="advGo"[^>]*disabled/.test(html));
+t('advanced gate accepts only the exact phrase', S.advPhraseOk('אני אחראי לבדי') && S.advPhraseOk('  אני   אחראי לבדי ') && !S.advPhraseOk('אני אחראי') && !S.advPhraseOk(''));
+t('advanced gate mentions the 25 km/h rule', html.includes('25 קמ"ש'));
+t('gate accepts the English phrase', S.advPhraseOk('I agree that this is on my sole responsibility') && !S.advPhraseOk('I agree'));
+t('a11y: skip link, live regions, labelled progress', /class="skip"/.test(html) && /id="errBox" role="alert"/.test(html) && /id="prog"[^>]*role="progressbar"/.test(html));
+t('a11y: focus-visible styles and reduced motion', /:focus-visible/.test(html) && /prefers-reduced-motion/.test(html));
+t('a11y: decorative svgs hidden from screen readers', !/<svg (?![^>]*aria-hidden)/.test(html));
+t('a11y: English gate text is marked lang=en', /lang="en" dir="ltr"/.test(html));
 process.exit(fail ? 1 : 0);
