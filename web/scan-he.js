@@ -276,6 +276,7 @@
 
     $('results').innerHTML = h;
     $('results').classList.remove('hidden');
+    try { $('results').focus({ preventScroll: false }); } catch (_) {}
     const sd = $('stepsD'); if (sd) sd.open = false;
     $('btnCopy').onclick = () => copySummary(m);
     $('btnAgain').onclick = () => doConnect();
@@ -320,7 +321,7 @@
     if (!p || !p.total) return;
     $('prog').classList.remove('hidden');
     $('progLabel').classList.remove('hidden');
-    $('progBar').style.width = Math.min(100, Math.round((p.done / p.total) * 100)) + '%';
+    { const pct = Math.min(100, Math.round((p.done / p.total) * 100)); $('progBar').style.width = pct + '%'; $('prog').setAttribute('aria-valuenow', String(pct)); }
     $('progLabel').textContent = 'קורא נתונים... ' + Math.min(100, Math.round((p.done / p.total) * 100)) + '%';
   });
   W.on('connectionlost', () => {
@@ -377,15 +378,25 @@
     try { await W.startDemo(); render(); } catch (err) { showError(err); } finally { busy(false); }
   }
 
+  // Advanced mode gate: no link to the writing page exists until the exact
+  // acknowledgment phrase is typed. This page itself never writes.
+  const ADV_PHRASES = ['אני אחראי לבדי', 'i agree that this is on my sole responsibility'];
+  function advPhraseOk(v) { const s = String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); return ADV_PHRASES.indexOf(s) !== -1; }
+  function initAdvancedGate() {
+    const inp = $('advAck'), go = $('advGo');
+    if (!inp || !go) return;
+    inp.addEventListener('input', () => { const ok = advPhraseOk(inp.value); go.disabled = !ok; go.setAttribute('aria-disabled', ok ? 'false' : 'true'); });
+    go.addEventListener('click', () => { if (advPhraseOk(inp.value)) location.assign('index.html?full=1'); });
+  }
+
   function init() {
     showEnv(envState);
     widenUsbFilter();
     $('btnConnect').addEventListener('click', doConnect);
     $('btnDemo').addEventListener('click', doDemo);
-    const adv = $('advLink');
-    if (adv) adv.setAttribute('href', 'index.html?full=1');
+    initAdvancedGate();
     if (/[?&]demo=1/.test(location.search)) doDemo();
   }
-  window.Bes3Scan = { classifyError, envCheck, summaryText, model, render };
+  window.Bes3Scan = { advPhraseOk, classifyError, envCheck, summaryText, model, render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
