@@ -18,6 +18,8 @@
   let DOC = { default: 'he', languages: { he: { name: 'עברית', label: 'HE', lang: 'he', dir: 'rtl', locale: 'he-IL', draft: false } }, strings: {} };
   let lang = 'he';
   let announceTimer = 0;
+  let stringsOk = false; // true once scan-strings.json (or setStrings) supplied the text
+  const domFallback = {}; // Hebrew text already in the page markup, keyed by data-i18n / data-i18n-aria
   const langCodes = () => Object.keys(DOC.languages);
   function storedLang() { try { const v = window.localStorage && window.localStorage.getItem(LANG_KEY); return DOC.languages[v] ? v : null; } catch (_) { return null; } }
   function browserLang() {
@@ -28,6 +30,7 @@
   const meta = () => DOC.languages[lang] || DOC.languages[DOC.default];
   function t(k, params) {
     const e = DOC.strings[k];
+    if (!e && !stringsOk) { if (domFallback[k] !== undefined) return domFallback[k]; return 'הטקסט לא נטען. רעננו את הדף ונסו שוב.'; }
     let v = e ? (e[lang] !== undefined ? e[lang] : e[DOC.default]) : k;
     if (v == null) v = k;
     if (params) Object.keys(params).forEach((p) => { v = v.split('{' + p + '}').join(String(params[p])); });
@@ -41,6 +44,8 @@
   function setText(id, html) { const el = $(id); if (el) el.innerHTML = html; }
   // Re-render everything that carries text for the current language.
   function applyLang(announce) {
+    // Strings failed to load: keep the Hebrew markup that is already in the page.
+    if (!stringsOk) { advStatusRefresh(); if (envState) showEnv(envState); if (lastErr) showError(lastErr); return; }
     const m = meta();
     const root = document.documentElement;
     if (root && root.setAttribute) { root.setAttribute('lang', m.lang); root.setAttribute('dir', m.dir); }
@@ -99,7 +104,9 @@
     try {
       const r = await fetch(STRINGS_URL, { cache: 'no-cache' });
       if (!r.ok) throw new Error('http ' + r.status);
-      DOC = await r.json();
+      const d = await r.json();
+      if (!d || !d.languages || !d.strings) throw new Error('bad strings document');
+      DOC = d; stringsOk = true;
     } catch (e) { /* keep the Hebrew markup that is already in the page */ }
   }
 
@@ -451,11 +458,17 @@
     go.addEventListener('click', () => { if (advPhraseOk(inp.value)) location.assign('index.html?full=1'); });
   }
 
-  function setStrings(doc) { DOC = doc; lang = storedLang() || browserLang() || DOC.default; }
+  function setStrings(doc) { DOC = doc; stringsOk = true; lang = storedLang() || browserLang() || DOC.default; }
+  function captureDomFallback() {
+    if (!document.querySelectorAll) return;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { domFallback[el.getAttribute('data-i18n')] = el.textContent; });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { domFallback[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
+  }
   async function init() {
+    captureDomFallback();
     await loadStrings();
     lang = storedLang() || browserLang() || DOC.default;
-    buildSelector();
+    if (stringsOk) buildSelector();
     applyLang(false);
     showEnv(envState);
     widenUsbFilter();
