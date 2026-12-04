@@ -380,16 +380,16 @@
 
   // Advanced mode gate: no link to the writing page exists until the exact
   // acknowledgment phrase is typed. This page itself never writes.
-  const ADV_PHRASES = ['אני אחראי לבדי', 'i agree that this is on my sole responsibility'];
+  const ADV_PHRASES = ['אני מקבל את התנאים', 'i accept the terms'];
   function advPhraseOk(v) { const s = String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); return ADV_PHRASES.indexOf(s) !== -1; }
   const ADV_I18N = {
     he: { dir: 'rtl', summary: 'אפשרויות מתקדמות',
       text: '<p id="advTitle"><b>אזהרה.</b> המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.</p><ul><li>כתיבה לא נכונה עלולה לפגוע במערכת ההנעה או בבקר, ואין ביטול אוטומטי. ייתכן שיידרש תיקון אצל יבואן או Bosch.</li><li>שינוי הגדרות עלול לבטל את האחריות של היצרן או של היבואן.</li><li>בישראל נוהל משרד התחבורה ה־02־2019 קובע הספק מרבי של 250 וואט וניתוק הסיוע מעל 25 קמ"ש. שינוי מהירות, הספק או הגדרות תאורה עלול להוציא את האופניים מהכללים האלה. הרכיבה עליהם אז באחריותך המשפטית בלבד.</li><li>גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.</li></ul>',
-      label: 'כדי להמשיך הקלד במדויק: <b>אני אחראי לבדי</b>',
+      label: 'כדי להמשיך הקלד במדויק: <b>אני מקבל את התנאים</b>',
       status: 'הכפתור מושבת עד להקלדת הנוסח המדויק.', statusOn: 'הנוסח תקין. אפשר להמשיך.', go: 'המשך למצב מתקדם' },
     en: { dir: 'ltr', summary: 'Advanced options',
       text: '<p id="advTitle"><b>Warning.</b> Advanced mode can send write commands to the bike\'s motor. It is experimental, unofficial and not affiliated with Bosch. This scan page stays read-only.</p><ul><li>A wrong write can damage the drive unit or controller. There is no automatic undo. A repair by the importer or Bosch may be needed.</li><li>Changing settings can void the manufacturer or importer warranty.</li><li>In Israel, Transport Ministry procedure H-02-2019 sets a 250 W maximum and assist cut-off above 25 km/h. Changing speed, power or light settings can take the bike outside these rules. Riding it is then your sole legal responsibility.</li><li>Even after continuing, every write in advanced mode needs a separate confirmation.</li></ul>',
-      label: 'To continue, type exactly: <b>I agree that this is on my sole responsibility</b>',
+      label: 'To continue, type exactly: <b>I accept the terms</b>',
       status: 'The button stays disabled until the exact text is typed.', statusOn: 'Text accepted. You can continue.', go: 'Continue to advanced mode' }
   };
   let advLang = 'he';
