@@ -15,11 +15,162 @@
   // derive from it. Hebrew is the default and the fallback language.
   const LANG_KEY = 'bes3-workshop-lang';
   const STRINGS_URL = 'web/scan-strings.json';
-  let DOC = { default: 'he', languages: { he: { name: 'עברית', label: 'HE', lang: 'he', dir: 'rtl', locale: 'he-IL', draft: false } }, strings: {} };
+  // Embedded Hebrew fallback: every runtime string in Hebrew, used when web/scan-strings.json
+  // cannot be loaded (offline, 404, bad JSON). tools/check-scan-he.mjs fails if this drifts from
+  // the Hebrew column of the strings document.
+  const FALLBACK_HE = {
+    "title": "סריקת בוש Smart System (קריאה בלבד)",
+    "skip": "דלג לתוכן",
+    "h1": "סריקת מערכת בוש Smart System",
+    "sub": "קריאה בלבד. הדף הזה לא כותב דבר לאופניים.",
+    "connectH": "חיבור וסריקה",
+    "stepsSum": "הוראות חיבור",
+    "connect": "התחבר וסרוק",
+    "connecting": "מתחבר...",
+    "demo": "הדגמה (בלי אופניים)",
+    "progAria": "התקדמות הסריקה",
+    "resultsAria": "תוצאות הסריקה",
+    "reading": "קורא נתונים... {p}%",
+    "foot1": "הדף עובד כולו בדפדפן. שום נתון לא נשלח לשרת.",
+    "foot2": "מבוסס על קוד קהילתי לא רשמי (bes3-workshop, reihlinstinct). לא קשור ל־Bosch.",
+    "advSummary": "אפשרויות מתקדמות",
+    "advLabel": "כדי להמשיך הקלד במדויק: [[b]]אני מקבל את התנאים[[/b]]",
+    "advStatus": "הכפתור מושבת עד להקלדת הנוסח המדויק.",
+    "advStatusOn": "הנוסח תקין. אפשר להמשיך.",
+    "advGo": "המשך למצב מתקדם",
+    "envTitle": "הדפדפן הזה לא יכול לסרוק",
+    "envIos": "אייפון ואייפד לא תומכים בגישת USB מהדפדפן. השתמש בטלפון אנדרואיד עם Chrome, או במחשב עם Chrome או Edge.",
+    "envFirefox": "Firefox לא תומך ב־WebUSB. פתח את הדף ב־Chrome (אנדרואיד או מחשב).",
+    "envInsecure": "הדף לא נטען בחיבור מאובטח (https). WebUSB עובד רק ב־https או ב־localhost. פתח את הכתובת המלאה שמתחילה ב־https://.",
+    "envNoUsb": "הדפדפן הזה לא חושף את WebUSB. השתמש ב־Chrome (לא דפדפן פנימי של אפליקציה כמו וואטסאפ, טלגרם או פייסבוק). אם אתה ב־Chrome, עדכן אותו בחנות Google Play.",
+    "envOldChrome": "גרסת Chrome ישנה ({v}). מומלץ לעדכן.",
+    "envUnknownOs": "לא זוהתה מערכת הפעלה מוכרת. אם החיבור נכשל, נסה Chrome על אנדרואיד.",
+    "errNoSel.title": "לא נבחר מכשיר",
+    "errNoSel.body": "סגרת את חלון הבחירה או שהוא היה ריק.",
+    "errNoSel.steps": "ודא שהאופניים דולקים והכבל מחובר לבקר ולטלפון לפני הלחיצה.\nודא שהכבל הוא כבל נתונים. כבל טעינה בלבד לא יופיע ברשימה.\nאם החלון ריק: נסה כבל אחר, או מתאם OTG אחר, ולחץ שוב.\nבחלון הבחירה יופיע מכשיר של Bosch. בחר אותו ולחץ \"התחבר\".",
+    "errNotFound.title": "לא נמצא מכשיר Bosch",
+    "errNotFound.body": "הדפדפן לא מצא התקן USB של Bosch.",
+    "errNotFound.steps": "ודא שהאופניים דולקים (נורית על הבקר).\nחבר מחדש את הכבל. אם יש מתאם OTG, בדוק שהוא מחובר היטב.\nנסה כבל נתונים אחר.",
+    "errSecurity.title": "הגישה למכשיר נחסמה",
+    "errSecurity.body": "אנדרואיד או הדפדפן חסמו את גישת ה־USB.",
+    "errSecurity.steps": "כשמופיעה הודעה \"לאפשר ל־Chrome לגשת להתקן USB?\" לחץ אישור.\nבדוק בהגדרות האתר ב־Chrome שהרשאת USB לא חסומה.\nנתק וחבר את הכבל ונסה שוב.",
+    "errBusy.title": "לא הצלחתי לתפוס את חיבור ה־USB",
+    "errBusy.body": "המכשיר נמצא, אבל הטלפון או אפליקציה אחרת משתמשים בו.",
+    "errBusy.steps": "סגור אפליקציות אחרות שעשויות לדבר עם האופניים (Bosch eBike Flow, כלי אבחון).\nנתק את הכבל, חכה כמה שניות, חבר שוב ולחץ \"התחבר\".\nאם זה חוזר, כבה והדלק את האופניים ונסה שוב.",
+    "errState.title": "מצב חיבור לא תקין",
+    "errState.body": "החיבור הקודם עוד פתוח.",
+    "errState.steps": "רענן את הדף, נתק וחבר את הכבל ונסה שוב.",
+    "errAck.title": "החיבור נפתח אבל האופניים לא מאשרים",
+    "errAck.body": "הטלפון תפס את ה־USB, אבל הבקר לא ענה לפקודות. זה קורה כשהאופניים כבויים או כשהכבל/המתאם לא מעביר נתונים.",
+    "errAck.steps": "ודא שהאופניים דולקים (לא רק מחוברים לכבל).\nנסה כבל נתונים אחר או מתאם OTG אחר.\nנתק את הכבל, חכה כמה שניות, חבר שוב ונסה.",
+    "errTimeout.title": "האופניים לא ענו",
+    "errTimeout.body": "החיבור נפתח אבל לא הגיעה תשובה.",
+    "errTimeout.steps": "ודא שהאופניים דולקים ולא במצב שינה.\nחבר מחדש את הכבל ונסה שוב. אם זה נתקע באמצע, נתק וחבר והתחל מחדש.",
+    "errGeneric.title": "החיבור נכשל",
+    "errGeneric.body": "לא זוהתה סיבה ספציפית.",
+    "errGeneric.steps": "הדלק את האופניים, חבר כבל נתונים ונסה שוב.\nרענן את הדף ונסה שוב.\nאם זה לא עוזר, העתק את פרטי השגיאה למטה ושלח אותם לתמיכה.",
+    "techDetails": "פרטים טכניים",
+    "connLost": "timeout: החיבור לאופניים אבד באמצע הסריקה",
+    "comp.DriveUnit": "יחידת הינע",
+    "comp.Battery": "סוללה",
+    "comp.Battery2": "סוללה שנייה",
+    "comp.RemoteControl": "בקר/צג",
+    "comp.HeadUnit": "צג",
+    "comp.ConnectModule": "ConnectModule",
+    "comp.AntiLockBrakeSystem": "ABS",
+    "comp.GearShift": "החלפת הילוכים",
+    "issuesHead": "קודי תקלה (פרטי התקלה באנגלית, מאתר העזרה של Bosch):",
+    "noDesc": "אין תיאור מובנה. פתח את הקישור.",
+    "occ": "התרחשויות: ",
+    "lastOcc": " · אחרונה: ",
+    "unknown": "לא ידוע",
+    "yes": "כן",
+    "no": "לא",
+    "notRead": "לא נקרא",
+    "unclear": "לא ברור",
+    "active": "פעיל",
+    "off": "כבוי",
+    "on": "דולק",
+    "none": "אין",
+    "notScanned": "לא נסרק",
+    "demoBanner": "נתוני הדגמה, לא אופניים אמיתיים",
+    "lightH": "תאורה (היעד שלך)",
+    "lightUnkTitle": "מצב התאורה לא ידוע",
+    "lightUnkDesc": "לא הצלחתי לקרוא את דגל התאורה מיחידת ההינע. נסה לסרוק שוב.",
+    "lightOkTitle": "יציאת התאורה פתוחה",
+    "lightOkDesc": "יחידת ההינע מוגדרת עם תאורה מותקנת. אין צורך לשלם או לכתוב כדי לפתוח אותה.",
+    "lightBadTitle": "יציאת התאורה סגורה",
+    "lightBadDesc": "יחידת ההינע מדווחת שאין תאורה מותקנת (BIKE_LIGHT_AVAILABLE = כבוי). זה בדיוק מה שצריך לפתוח כדי שפנסים יידלקו.",
+    "flag1820": "דגל \"תאורה מותקנת\" (0x1820)",
+    "lightNow": "תאורה דולקת כרגע",
+    "lightMode": "מצב תאורה (config)",
+    "lightPower": "הספק מוגדר לתאורה",
+    "lightNote": "הערה: כפתור התאורה בבקר ואייקון המנורה לא מוכיחים שהיציאה פתוחה. הדגל למעלה הוא הבדיקה האמיתית. הדף הזה רק קורא, לא משנה כלום.",
+    "duH": "יחידת הינע",
+    "model": "דגם",
+    "productCode": "קוד מוצר",
+    "serial": "מספר סידורי",
+    "sw": "תוכנה",
+    "hw": "חומרה",
+    "speedClass": "מחלקת מהירות",
+    "assistCut": "מהירות ניתוק סיוע",
+    "legalMax": "מהירות חוקית מקסימלית (לפי הגדרה)",
+    "odo": "מרחק כולל",
+    "kmh": "קמ\"ש",
+    "km": "ק\"מ",
+    "rcH": "בקר",
+    "batH": "סוללה",
+    "soc": "רמת טעינה",
+    "soh": "בריאות הסוללה",
+    "cycles": "מחזורי טעינה",
+    "remE": "אנרגיה נותרת",
+    "cap": "קיבולת",
+    "temp": "טמפרטורה",
+    "bat2": "מזוהה גם סוללה שנייה.",
+    "portsH": "יציאות אביזרים (לטעינת טלפון)",
+    "portsNote": "ניסיוני: פענוח הערך הזה לא אומת באופן עצמאי. יציאות אלה נפרדות מיציאת התאורה.",
+    "issuesH": "תקלות ושירות",
+    "issuesActive": "תקלות פעילות/שמורות",
+    "serviceSet": "תזכורת שירות מוגדרת",
+    "copyBtn": "העתק סיכום לשליחה",
+    "again": "סרוק שוב",
+    "scanTime": "זמן הסריקה: ",
+    "copied": "הועתק",
+    "copyFail": "ההעתקה נכשלה",
+    "sumTitle": "סריקת Bosch Smart System",
+    "sumDemo": " (הדגמה)",
+    "sumLight": "תאורה מותקנת (0x1820): ",
+    "sumOn": "תאורה דולקת: ",
+    "sumMode": "מצב תאורה: ",
+    "sumPower": ", הספק: ",
+    "sumDu": "יחידת הינע: ",
+    "sumRc": "בקר: ",
+    "sumBat": "סוללה: ",
+    "sumCharge": ", טעינה ",
+    "sumHealth": ", בריאות ",
+    "sumCycles": ", מחזורים ",
+    "sumPorts": "Low/High Power Port: ",
+    "sumIssues": "תקלות: ",
+    "sumSpeed": "מחלקת מהירות: ",
+    "sumAssist": ", ניתוק סיוע: ",
+    "sumIssue": "תקלה ",
+    "step1": "הדלק את האופניים (סוללה מחוברת, לחיצה על כפתור ההפעלה בבקר).",
+    "step2": "פתח את מכסה ה־USB־C מתחת לבקר ה־Purion 200.",
+    "step3": "חבר כבל USB־C [[b]]נתונים[[/b]] (לא כבל טעינה בלבד) בין הבקר לטלפון. אם הטלפון עם USB־C, כבל USB־C ל־USB־C מתאים. אחרת השתמש במתאם OTG.",
+    "step4": "לחץ על הכפתור למטה ובחר את מכשיר Bosch בחלון שנפתח. אשר גם את בקשת הגישה של אנדרואיד.",
+    "advWarn": "אזהרה.",
+    "advIntro": "המצב המתקדם (באנגלית) יכול לשלוח פקודות כתיבה למנוע של האופניים. הוא ניסיוני, לא רשמי ולא קשור ל־Bosch. דף הסריקה הזה נשאר לקריאה בלבד.",
+    "advL1": "כתיבה לא נכונה עלולה לפגוע במערכת ההנעה או בבקר, ואין ביטול אוטומטי. ייתכן שיידרש תיקון אצל יבואן או Bosch.",
+    "advL2": "שינוי הגדרות עלול לבטל את האחריות של היצרן או של היבואן.",
+    "advL3": "בישראל נוהל משרד התחבורה ה־02־2019 קובע הספק מרבי של 250 וואט וניתוק הסיוע מעל 25 קמ\"ש. שינוי מהירות, הספק או הגדרות תאורה עלול להוציא את האופניים מהכללים האלה. הרכיבה עליהם אז באחריותך המשפטית בלבד.",
+    "advL4": "גם אחרי המעבר, כל כתיבה במצב המתקדם דורשת אישור נפרד.",
+    "langLabel": "שפה",
+    "langChanged": "השפה שונתה: {name}",
+    "draftNote": ""
+  };
+  let DOC = { default: 'he', languages: { he: { name: 'עברית', label: 'HE', lang: 'he', dir: 'rtl', locale: 'he-IL', draft: false } }, strings: Object.fromEntries(Object.entries(FALLBACK_HE).map(([k, v]) => [k, { he: v }])) };
   let lang = 'he';
   let announceTimer = 0;
-  let stringsOk = false; // true once scan-strings.json (or setStrings) supplied the text
-  const domFallback = {}; // Hebrew text already in the page markup, keyed by data-i18n / data-i18n-aria
   const langCodes = () => Object.keys(DOC.languages);
   function storedLang() { try { const v = window.localStorage && window.localStorage.getItem(LANG_KEY); return DOC.languages[v] ? v : null; } catch (_) { return null; } }
   function browserLang() {
@@ -30,7 +181,6 @@
   const meta = () => DOC.languages[lang] || DOC.languages[DOC.default];
   function t(k, params) {
     const e = DOC.strings[k];
-    if (!e && !stringsOk) { if (domFallback[k] !== undefined) return domFallback[k]; return 'הטקסט לא נטען. רעננו את הדף ונסו שוב.'; }
     let v = e ? (e[lang] !== undefined ? e[lang] : e[DOC.default]) : k;
     if (v == null) v = k;
     if (params) Object.keys(params).forEach((p) => { v = v.split('{' + p + '}').join(String(params[p])); });
@@ -44,8 +194,6 @@
   function setText(id, html) { const el = $(id); if (el) el.innerHTML = html; }
   // Re-render everything that carries text for the current language.
   function applyLang(announce) {
-    // Strings failed to load: keep the Hebrew markup that is already in the page.
-    if (!stringsOk) { advStatusRefresh(); if (envState) showEnv(envState); if (lastErr) showError(lastErr); return; }
     const m = meta();
     const root = document.documentElement;
     if (root && root.setAttribute) { root.setAttribute('lang', m.lang); root.setAttribute('dir', m.dir); }
@@ -84,7 +232,7 @@
   }
   function buildSelector() {
     const host = $('langHost');
-    if (!host || !document.createElement) return;
+    if (!host || !document.createElement || langCodes().length < 2) return; // one language (fallback): no selector
     host.innerHTML = '';
     const label = document.createElement('label');
     label.id = 'langLabelTxt'; label.setAttribute('for', 'langSel'); label.className = 'langlabel';
@@ -106,7 +254,7 @@
       if (!r.ok) throw new Error('http ' + r.status);
       const d = await r.json();
       if (!d || !d.languages || !d.strings) throw new Error('bad strings document');
-      DOC = d; stringsOk = true;
+      DOC = d;
     } catch (e) { /* keep the Hebrew markup that is already in the page */ }
   }
 
@@ -458,17 +606,11 @@
     go.addEventListener('click', () => { if (advPhraseOk(inp.value)) location.assign('index.html?full=1'); });
   }
 
-  function setStrings(doc) { DOC = doc; stringsOk = true; lang = storedLang() || browserLang() || DOC.default; }
-  function captureDomFallback() {
-    if (!document.querySelectorAll) return;
-    document.querySelectorAll('[data-i18n]').forEach((el) => { domFallback[el.getAttribute('data-i18n')] = el.textContent; });
-    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { domFallback[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
-  }
+  function setStrings(doc) { DOC = doc; lang = storedLang() || browserLang() || DOC.default; }
   async function init() {
-    captureDomFallback();
     await loadStrings();
     lang = storedLang() || browserLang() || DOC.default;
-    if (stringsOk) buildSelector();
+    buildSelector();
     applyLang(false);
     showEnv(envState);
     widenUsbFilter();
@@ -477,6 +619,6 @@
     initAdvancedGate();
     if (/[?&]demo=1/.test(location.search)) doDemo();
   }
-  window.Bes3Scan = { advPhraseOk, classifyError, envCheck, summaryText, model, render, t, setStrings, setLang, getLang: () => lang, langCodes, loadDoc: () => DOC };
+  window.Bes3Scan = { showEnv, showError, getEnvState: () => envState, advPhraseOk, classifyError, envCheck, summaryText, model, render, t, setStrings, setLang, getLang: () => lang, langCodes, loadDoc: () => DOC };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
