@@ -71,7 +71,12 @@ t('insecure context blocked', !env('Mozilla/5.0 (Linux; Android 14; Pixel 8) Chr
 // 4. Advanced-mode gate: no direct link to the writing page, exact typed phrase required, follows the page language.
 t('scan.html has no direct link to index.html', !/href="index\.html/.test(html) && !/workshop\.html/.test(html));
 t('advanced gate has typed input and disabled button', /id="advAck"/.test(html) && /id="advGo"[^>]*disabled/.test(html));
-t('advanced gate accepts only the exact phrases', S.advPhraseOk('אני מקבל את התנאים') && S.advPhraseOk('  אני   מקבל את התנאים ') && S.advPhraseOk('I accept the terms') && !S.advPhraseOk('I agree') && !S.advPhraseOk('אני אחראי לבדי') && !S.advPhraseOk('אני מקבל') && !S.advPhraseOk(''));
+t('advanced gate (he page) accepts only the Hebrew phrase', S.advPhraseOk('אני מקבל את התנאים') && S.advPhraseOk('  אני   מקבל את התנאים ') && !S.advPhraseOk('I accept the terms') && !S.advPhraseOk('I agree') && !S.advPhraseOk('אני אחראי לבדי') && !S.advPhraseOk('אני מקבל') && !S.advPhraseOk(''));
+for (const c of ['en', 'ar', 'ru', 'am', 'fr']) {
+  S.setLang(c, false);
+  t('advanced gate (' + c + ' page) accepts only the English phrase', S.advPhraseOk('I accept the terms') && S.advPhraseOk('  i   ACCEPT the terms ') && !S.advPhraseOk('אני מקבל את התנאים') && !S.advPhraseOk('I agree') && !S.advPhraseOk('I accept') && !S.advPhraseOk(''));
+}
+S.setLang('he', false);
 t('gate has no second language switch (it follows the page selector)', !/advLang|advlang/.test(html) && !/advLang|advlang/.test(js));
 t('static HTML has no English warning (Hebrew default only)', !/Warning\./.test(html));
 t('a11y: selector is a labelled select built from the strings document, announced via a live region', /id="langHost"/.test(html) && /id="langLive"[^>]*role="status"[^>]*aria-live="polite"/.test(html) && /createElement\('select'\)/.test(js) && /setAttribute\('for', 'langSel'\)/.test(js) && /langChanged/.test(js));
@@ -115,7 +120,7 @@ async function failedLoad(fetchImpl, navigatorOverride) {
   return { st, dom };
 }
 const looksLikeKey = (v) => /^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*$/.test(String(v).trim()) && String(v).trim() in heStrings;
-for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offline'))], ['http 404', () => Promise.resolve({ ok: false, status: 404 })], ['malformed document', () => Promise.resolve({ ok: true, json: async () => ({}) })]]) {
+for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offline'))], ['http 404', () => Promise.resolve({ ok: false, status: 404 })], ['malformed document', () => Promise.resolve({ ok: true, json: async () => ({}) })], ['partial document', () => Promise.resolve({ ok: true, json: async () => ({ default: 'he', languages: { he: doc.languages.he }, strings: { title: { he: doc.strings.title.he } } }) })]]) {
   const { st, dom } = await failedLoad(f);
   const S2 = st.Bes3Scan;
   t('strings load failure (' + name + '): every data-i18n element shows its Hebrew string, none a raw key', dom.i18n.length > 5 && dom.i18n.every((e) => { const k = e.getAttribute('data-i18n'); const ok = e.textContent === heStrings[k] && !looksLikeKey(e.textContent); if (!ok) console.log('MISMATCH', k, JSON.stringify(e.textContent).slice(0,60)); return ok; }));
@@ -128,7 +133,7 @@ for (const [name, f] of [['rejected fetch', () => Promise.reject(new Error('offl
   t('strings load failure (' + name + '): env alert is Hebrew', noUsb.dom.byId.envAlert.innerHTML.includes(heStrings.envTitle) && noUsb.dom.byId.envAlert.innerHTML.includes(heStrings.envIos));
   S2.showError({ name: 'NotFoundError', message: 'No device selected.' });
   const eh = dom.byId.errBox.innerHTML;
-  t('strings load failure (' + name + '): error block renders its Hebrew title, body and steps', eh.includes(heStrings['err.notfound.title'] || '\u0000') || eh.includes('לא נבחר'));
+  t('strings load failure (' + name + '): error block renders its Hebrew title, body and steps', typeof heStrings['errNoSel.title'] === 'string' && eh.includes(heStrings['errNoSel.title']));
   // result cards: render() after a failed fetch must show Hebrew labels, never raw keys
   st.Bes3Workshop.state = { values: { 'DriveUnit.PRODUCT_NAME': { status: 'ok', display: 'Drive Unit', value: 'Drive Unit' }, 'DriveUnit.SOFTWARE_VERSION': { status: 'ok', display: '19.54.0', value: '19.54.0' } }, components: { DriveUnit: true }, readAt: Date.now() };
   let renderErr = null; try { S2.render(true); } catch (e) { renderErr = e; }
