@@ -270,7 +270,16 @@
       if (!r.ok) throw new Error('http ' + r.status);
       const d = await r.json();
       if (!d || !d.languages || !d.strings) throw new Error('bad strings document');
-      DOC = d;
+      // A partial document must not drop the embedded Hebrew fallback: fill every missing key
+      // (or a key without its Hebrew string) from FALLBACK_HE, and keep the Hebrew language entry.
+      const merged = Object.assign({}, d.strings);
+      for (const k of Object.keys(FALLBACK_HE)) {
+        const e = merged[k];
+        if (!e || typeof e !== 'object') merged[k] = { he: FALLBACK_HE[k] };
+        else if (typeof e.he !== 'string') merged[k] = Object.assign({}, e, { he: FALLBACK_HE[k] });
+      }
+      const langs = d.languages.he ? d.languages : Object.assign({ he: DOC.languages.he }, d.languages);
+      DOC = Object.assign({}, d, { default: d.default && langs[d.default] ? d.default : 'he', languages: langs, strings: merged });
     } catch (e) { /* keep the Hebrew markup that is already in the page */ }
   }
 
@@ -605,10 +614,13 @@
 
   // Advanced mode gate: no link to the writing page exists until the exact
   // acknowledgment phrase is typed. This page itself never writes. The warning
-  // follows the page language (single selector, no second switch). The English
-  // phrase is accepted in every language; the Hebrew phrase too.
-  const ADV_PHRASES = ['אני מקבל את התנאים', 'i accept the terms'];
-  function advPhraseOk(v) { const s = String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); return ADV_PHRASES.indexOf(s) !== -1; }
+  // follows the page language (single selector, no second switch). The gate
+  // accepts only the phrase the page shows in the current language: Hebrew on
+  // the Hebrew page, the English phrase on every other language.
+  const ADV_PHRASE_HE = 'אני מקבל את התנאים';
+  const ADV_PHRASE_OTHER = 'i accept the terms';
+  const advPhraseFor = (l) => (l === 'he' ? ADV_PHRASE_HE : ADV_PHRASE_OTHER);
+  function advPhraseOk(v) { const s = String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); return s === advPhraseFor(lang); }
   function advStatusRefresh() {
     const el = $('advStatus'), inp = $('advAck');
     if (!el || !inp) return;
